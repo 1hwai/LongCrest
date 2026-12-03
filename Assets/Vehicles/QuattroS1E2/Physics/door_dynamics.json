@@ -1,0 +1,73 @@
+{
+  "schema": "drivetest.vehicle_doors.v1",
+  "source": "PROVISIONAL: door mass/CoM estimates from S1 E2 approved mass analysis; full door inertia tensor and collision hulls require Blender rebake before production",
+  "units": "kg, meters, kg*m^2, radians",
+  "left_mass_kg": 12.21,
+  "left_center_design_m": [
+    0.71563,
+    0.74242,
+    -0.11052
+  ],
+  "left_pivot_design_m": [
+    0.78,
+    0.85,
+    0.48
+  ],
+  "left_inertia_at_com_kg_m2": [
+    [
+      0.95,
+      0,
+      0
+    ],
+    [
+      0,
+      1.2945,
+      0
+    ],
+    [
+      0,
+      0,
+      0.55
+    ]
+  ],
+  "left_collision_half_extents_m": [
+    0.045,
+    0.43,
+    0.53
+  ],
+  "left_opening_limit_rad": -1.2217304764,
+  "right_mass_kg": 12.21,
+  "right_center_design_m": [
+    -0.71563,
+    0.74242,
+    -0.11052
+  ],
+  "right_pivot_design_m": [
+    -0.78,
+    0.85,
+    0.48
+  ],
+  "right_inertia_at_com_kg_m2": [
+    [
+      0.95,
+      0,
+      0
+    ],
+    [
+      0,
+      1.2945,
+      0
+    ],
+    [
+      0,
+      0,
+      0.55
+    ]
+  ],
+  "right_collision_half_extents_m": [
+    0.045,
+    0.43,
+    0.53
+  ],
+  "right_opening_limit_rad": 1.2217304764
+}

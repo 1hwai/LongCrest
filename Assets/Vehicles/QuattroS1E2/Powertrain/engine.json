@@ -1,0 +1,9 @@
+{
+  "schema": "drivetest.vehicle_engine.v1",
+  "source": "first-drive estimate for 1985 Sport Quattro S1 E2 competition engine; peak torque approximated from published period-spec claims, not a measured torque curve",
+  "idle_rpm": 950,
+  "stall_rpm": 550,
+  "redline_rpm": 8000,
+  "peak_torque_nm": 590,
+  "inertia_kg_m2": 0.35
+}

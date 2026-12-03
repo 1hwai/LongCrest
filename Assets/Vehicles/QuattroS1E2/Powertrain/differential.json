@@ -1,0 +1,6 @@
+{
+  "schema": "drivetest.vehicle_differential.v1",
+  "source": "permanent AWD architecture; 50:50 axle share is a first-drive approximation and runtime differential remains simplified",
+  "layout": "awd_center_split",
+  "front_axle_torque_share": 0.50
+}

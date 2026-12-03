@@ -1,0 +1,12 @@
+{
+  "schema": "drivetest.vehicle_aerodynamics.v1",
+  "dataQuality": "estimated_not_measured",
+  "enabled": true,
+  "airDensity": 1.225,
+  "dragArea": 1.25,
+  "frontDownforceArea": 0.10,
+  "rearDownforceArea": 0.20,
+  "dragCenter": [0.0, 0.0, 0.0],
+  "frontAeroCenter": [0.0, -0.10, 1.45],
+  "rearAeroCenter": [0.0, -0.10, -1.65]
+}

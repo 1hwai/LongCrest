@@ -1,0 +1,148 @@
+{
+  "schema": "drivetest.vehicle_config.v1",
+  "vehicle": {
+    "mass": 1176.965,
+    "visualModelHorizontalLength": 4.1825,
+    "visualModelVerticalOffset": 0,
+    "spawnClearance": 0.06,
+    "inertia_box_size_m": [
+      1.854,
+      1.759,
+      4.1825
+    ]
+  },
+  "wheel": {
+    "wheelRadius": 0.3134723,
+    "wheelInertia": 1.0544878,
+    "tireWidth": 0.277,
+    "tireVerticalStiffness": 170000,
+    "macPhersonStrutLowerMountOffsetY": 0.27,
+    "macPhersonStrutLength": 0.72,
+    "wheel_positions_m": [
+      [
+        0.7675,
+        0.3135,
+        1.0224
+      ],
+      [
+        -0.7675,
+        0.3135,
+        1.0224
+      ],
+      [
+        0.7675,
+        0.3135,
+        -1.1668
+      ],
+      [
+        -0.7675,
+        0.3135,
+        -1.1668
+      ]
+    ]
+  },
+  "tires": {
+    "force_model": "coupled_brush_v1"
+  },
+  "tire": {
+    "staticFriction": 1.1,
+    "dynamicFriction": 0.95,
+    "longitudinalStiffness": 80000,
+    "lateralStiffness": 90000,
+    "rollingResistance": 0.015,
+    "slidingFrictionRatio": 0.86,
+    "nominalLoad": 2886.5,
+    "loadSensitivityExponent": 0.9,
+    "stiffnessLoadExponent": 0.9
+  },
+  "controls": {
+    "frontBrakeTorqueShare": 0.64,
+    "maxSteeringAngle": 0.52,
+    "steeringWheelRangeDegrees": 1080,
+    "steeringRatio": 15,
+    "steeringResponseRate": 30
+  },
+  "camera": {
+    "driverFov": 70,
+    "coDriverFov": 70,
+    "hoodFov": 65,
+    "chaseFov": 60,
+    "chaseDistance": 0,
+    "chaseHeight": 1.7,
+    "chaseDamping": 10,
+    "chaseReturnRate": 4,
+    "headSensitivity": 1.5,
+    "headYawLimit": 1.4,
+    "headPitchLimit": 0.8,
+    "motionIntensity": 0.15,
+    "anchor_positions_m": [
+      [
+        0.32,
+        1.18,
+        -0.43
+      ],
+      [
+        -0.32,
+        1.18,
+        -0.43
+      ],
+      [
+        0,
+        1.45,
+        1.2
+      ],
+      [
+        0,
+        0.85,
+        0
+      ]
+    ],
+    "anchor_rotations_rad": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "suspension_geometry": {
+    "macpherson_lower_arm_inner_m": [
+      0.51,
+      0.25,
+      0.22
+    ],
+    "macpherson_lower_arm_outer_m": [
+      0.75,
+      0.27
+    ],
+    "macpherson_strut_upper_mount_m": [
+      0.53,
+      1.28
+    ],
+    "spring_chassis_mount_m": [
+      0.54,
+      0.24,
+      0
+    ],
+    "spring_upright_mount_offset_m": [
+      0,
+      0.12,
+      0
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VehicleSetup" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Vehicles/Dynamics/VehicleSetup.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+mass = 1176.965
+center_of_mass = Vector3(0.01310258, 0.59338113, 0.04898771)
+inertia = Vector3(1567.08135, 1691.30903, 376.848138)
+mounts = PackedVector3Array(-0.7675, 0.75, -1.0224, 0.7675, 0.75, -1.0224, -0.7675, 0.74, 1.1668, 0.7675, 0.74, 1.1668)
+radius = 0.3134723
+wheel_inertia = PackedFloat32Array(1.05448773, 1.05448770, 1.05448780, 1.05448788)
+spring = Vector2(123000, 95000)
+torque_curve = PackedVector2Array(0, 0, 57.59587, 180, 99.48377, 385, 314.15927, 480, 575.95865, 590, 733.03829, 525, 837.75804, 410)

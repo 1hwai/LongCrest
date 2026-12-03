@@ -1,0 +1,277 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Vehicles/QuattroS1E2/Render/vehicle.glb" id="1_model"]
+[ext_resource type="Script" path="res://Scripts/Vehicles/DriveableVehicle.gd" id="2_vehicle"]
+[ext_resource type="Script" path="res://Scripts/Vehicles/DriverSeat.gd" id="3_seat"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/QuattroS1E2/Engine029Loop.wav" id="4_engine"]
+
+[ext_resource type="Resource" path="res://Assets/Vehicles/QuattroS1E2/Dynamics.tres" id="5_setup"]
+[ext_resource type="Script" path="res://Scripts/Vehicles/Dynamics/VehicleWheel.gd" id="6_wheel"]
+
+[ext_resource type="Script" path="res://Scripts/Vehicles/Dynamics/VehicleTelemetry.gd" id="7_telemetry"]
+
+[sub_resource type="BoxShape3D" id="floor_center"]
+size = Vector3(1.16, 0.28, 1.82)
+
+[sub_resource type="BoxShape3D" id="floor_front"]
+size = Vector3(1, 0.24, 0.52)
+
+[sub_resource type="BoxShape3D" id="floor_rear"]
+size = Vector3(1.02, 0.24, 0.56)
+
+[sub_resource type="BoxShape3D" id="nose_middle"]
+size = Vector3(1.24, 0.48, 0.76)
+
+[sub_resource type="BoxShape3D" id="nose_bumper"]
+size = Vector3(1.54, 0.32, 0.26)
+
+[sub_resource type="BoxShape3D" id="nose_upper"]
+size = Vector3(1.18, 0.3, 0.84)
+
+[sub_resource type="BoxShape3D" id="cabin_lower"]
+size = Vector3(1.34, 0.6, 1.4)
+
+[sub_resource type="BoxShape3D" id="cabin_windshield"]
+size = Vector3(1.24, 0.64, 0.22)
+
+[sub_resource type="BoxShape3D" id="cabin_roof"]
+size = Vector3(1.1, 0.22, 1.02)
+
+[sub_resource type="BoxShape3D" id="cabin_rear_window"]
+size = Vector3(1.18, 0.44, 0.24)
+
+[sub_resource type="BoxShape3D" id="rear_deck"]
+size = Vector3(1.32, 0.42, 0.64)
+
+[sub_resource type="BoxShape3D" id="rear_bumper"]
+size = Vector3(1.54, 0.34, 0.3)
+
+[sub_resource type="BoxShape3D" id="sill_left"]
+size = Vector3(0.2, 0.28, 1.36)
+
+[sub_resource type="BoxShape3D" id="sill_right"]
+size = Vector3(0.2, 0.28, 1.36)
+
+[sub_resource type="BoxShape3D" id="arch_front_left_upper"]
+size = Vector3(0.24, 0.26, 0.74)
+
+[sub_resource type="BoxShape3D" id="arch_front_right_upper"]
+size = Vector3(0.24, 0.26, 0.74)
+
+[sub_resource type="BoxShape3D" id="arch_rear_left_upper"]
+size = Vector3(0.26, 0.28, 0.7)
+
+[sub_resource type="BoxShape3D" id="arch_rear_right_upper"]
+size = Vector3(0.26, 0.28, 0.7)
+
+[sub_resource type="BoxShape3D" id="wing_rear"]
+size = Vector3(1.64, 0.07, 0.36)
+
+[sub_resource type="BoxShape3D" id="Entry"]
+size = Vector3(0.52, 1.17, 0.65)
+
+[node name="S1E2" type="RigidBody3D"]
+collision_layer = 8
+collision_mask = 9
+can_sleep = false
+linear_damp_mode = 1
+angular_damp_mode = 1
+linear_damp = 0.0
+angular_damp = 0.0
+continuous_cd = true
+script = ExtResource("2_vehicle")
+setup = ExtResource("5_setup")
+wheel_spin_names = PackedStringArray("Wheel_FL_Spin", "Wheel_FR_Spin", "Wheel_RL_Spin", "Wheel_RR_Spin")
+wheel_caliper_names = PackedStringArray("Brake_Caliper_FL", "Brake_Caliper_FR", "Brake_Caliper_RL", "Brake_Caliper_RR")
+
+[node name="VisualRig" parent="." instance=ExtResource("1_model")]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.43, 0.05)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("floor_center")
+
+[node name="floor_front" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.44, -0.96)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("floor_front")
+
+[node name="floor_rear" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.45, 1.02)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("floor_rear")
+
+[node name="nose_middle" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.77, -1.5)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("nose_middle")
+
+[node name="nose_bumper" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.61, -1.99)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("nose_bumper")
+
+[node name="nose_upper" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1, -1.14)
+rotation_degrees = Vector3(-12, 0, 0)
+collision_mask = 9
+shape = SubResource("nose_upper")
+
+[node name="cabin_lower" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.87, 0.15)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("cabin_lower")
+
+[node name="cabin_windshield" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.18, -0.41)
+rotation_degrees = Vector3(-30, 180, 0)
+shape = SubResource("cabin_windshield")
+
+[node name="cabin_roof" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.36, 0.33)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("cabin_roof")
+
+[node name="cabin_rear_window" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.16, 0.9)
+rotation_degrees = Vector3(32, 180, 0)
+shape = SubResource("cabin_rear_window")
+
+[node name="rear_deck" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.86, 1.34)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("rear_deck")
+
+[node name="rear_bumper" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.62, 1.96)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("rear_bumper")
+
+[node name="sill_left" type="CollisionShape3D" parent="."]
+position = Vector3(-0.77, 0.48, 0.14)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("sill_left")
+
+[node name="sill_right" type="CollisionShape3D" parent="."]
+position = Vector3(0.77, 0.48, 0.14)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("sill_right")
+
+[node name="arch_front_left_upper" type="CollisionShape3D" parent="."]
+position = Vector3(-0.74, 0.97, -1.37)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("arch_front_left_upper")
+
+[node name="arch_front_right_upper" type="CollisionShape3D" parent="."]
+position = Vector3(0.74, 0.97, -1.37)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("arch_front_right_upper")
+
+[node name="arch_rear_left_upper" type="CollisionShape3D" parent="."]
+position = Vector3(-0.75, 0.97, 1.35)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("arch_rear_left_upper")
+
+[node name="arch_rear_right_upper" type="CollisionShape3D" parent="."]
+position = Vector3(0.75, 0.97, 1.35)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("arch_rear_right_upper")
+
+[node name="wing_rear" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.42, 1.92)
+rotation_degrees = Vector3(0, 180, 0)
+shape = SubResource("wing_rear")
+
+[node name="FrontLeft" type="ShapeCast3D" parent="."]
+enabled = false
+script = ExtResource("6_wheel")
+
+[node name="FrontRight" type="ShapeCast3D" parent="."]
+enabled = false
+script = ExtResource("6_wheel")
+
+[node name="RearLeft" type="ShapeCast3D" parent="."]
+enabled = false
+script = ExtResource("6_wheel")
+
+[node name="RearRight" type="ShapeCast3D" parent="."]
+enabled = false
+script = ExtResource("6_wheel")
+
+[node name="DriverSeat" type="Marker3D" parent="."]
+position = Vector3(-0.32, 1.18, 0.43)
+script = ExtResource("3_seat")
+
+[node name="EntryArea" type="Area3D" parent="DriverSeat"]
+position = Vector3(-0.67, -0.27, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DriverSeat/EntryArea"]
+shape = SubResource("Entry")
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+position = Vector3(-1.46, 0.7, 0.43)
+
+[node name="CockpitCamera" type="Camera3D" parent="."]
+position = Vector3(-0.32, 1.18, 0.43)
+fov = 70.0
+near = 0.04
+far = 8000.0
+
+[node name="ChaseCameraRig" type="SpringArm3D" parent="."]
+position = Vector3(0, 1.7, 0)
+rotation_degrees = Vector3(-12, 0, 0)
+collision_mask = 9
+spring_length = 5.5
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="ChaseCameraRig"]
+fov = 60.0
+near = 0.08
+far = 8000.0
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.7, -0.85)
+stream = ExtResource("4_engine")
+volume_db = -12.0
+max_distance = 40.0
+
+[node name="DrivingHUD" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Gauges" type="Label" parent="DrivingHUD"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -46.0
+offset_right = -16.0
+offset_bottom = -16.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 2
+
+[node name="Telemetry" type="Node3D" parent="."]
+script = ExtResource("7_telemetry")
+
+[node name="Vectors" type="MeshInstance3D" parent="Telemetry"]
+visible = false
+cast_shadow = 0
+
+[node name="Overlay" type="CanvasLayer" parent="Telemetry"]
+layer = 2
+visible = false
+
+[node name="Values" type="Label" parent="Telemetry/Overlay"]
+offset_left = 12.0
+offset_top = 32.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 14

@@ -1,0 +1,427 @@
+{
+  "schema": "drivetest.vehicle_collision.v2",
+  "units": "m / design frame (+X left,+Y up,+Z forward)",
+  "source": "PROVISIONAL S1 E2 collision proxies; damage_resistance and dent_radius_m are gameplay estimates, not measured structural material properties.",
+  "mass_policy": "All these proxies are fixed to one chassis and add no mass; doors use independent rigid bodies, wheels are raycast tire contacts, bonnet is not a rigid body",
+  "geometry_policy": "Keep wheel wells empty and avoid static door/bonnet duplicates. Upper arch shells are approximated with thin raised boxes. Shape grouping carries damage/aero IDs.",
+  "proxies": [
+    {
+      "id": "floor.center",
+      "center_m": [
+        0,
+        0.43,
+        -0.05
+      ],
+      "half_extents_m": [
+        0.58,
+        0.14,
+        0.91
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "floor",
+      "aero_zone": "none",
+      "damage_resistance": 5,
+      "dent_radius_m": 0.65
+    },
+    {
+      "id": "floor.front",
+      "center_m": [
+        0,
+        0.44,
+        0.96
+      ],
+      "half_extents_m": [
+        0.5,
+        0.12,
+        0.26
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "front",
+      "aero_zone": "none",
+      "damage_resistance": 2.8,
+      "dent_radius_m": 0.45
+    },
+    {
+      "id": "floor.rear",
+      "center_m": [
+        0,
+        0.45,
+        -1.02
+      ],
+      "half_extents_m": [
+        0.51,
+        0.12,
+        0.28
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "rear",
+      "aero_zone": "none",
+      "damage_resistance": 3,
+      "dent_radius_m": 0.45
+    },
+    {
+      "id": "nose.middle",
+      "center_m": [
+        0,
+        0.77,
+        1.5
+      ],
+      "half_extents_m": [
+        0.62,
+        0.24,
+        0.38
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "front",
+      "aero_zone": "front",
+      "damage_resistance": 0.75,
+      "dent_radius_m": 0.43
+    },
+    {
+      "id": "nose.bumper",
+      "center_m": [
+        0,
+        0.61,
+        1.99
+      ],
+      "half_extents_m": [
+        0.77,
+        0.16,
+        0.13
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "front",
+      "aero_zone": "front",
+      "damage_resistance": 0.52,
+      "dent_radius_m": 0.31
+    },
+    {
+      "id": "nose.upper",
+      "center_m": [
+        0,
+        1,
+        1.14
+      ],
+      "half_extents_m": [
+        0.59,
+        0.15,
+        0.42
+      ],
+      "rotation_deg": [
+        -12,
+        0,
+        0
+      ],
+      "damage_zone": "front",
+      "aero_zone": "front",
+      "damage_resistance": 0.9,
+      "dent_radius_m": 0.55
+    },
+    {
+      "id": "cabin.lower",
+      "center_m": [
+        0,
+        0.87,
+        -0.15
+      ],
+      "half_extents_m": [
+        0.67,
+        0.3,
+        0.7
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "core",
+      "aero_zone": "none",
+      "damage_resistance": 5,
+      "dent_radius_m": 0.5
+    },
+    {
+      "id": "cabin.windshield",
+      "center_m": [
+        0,
+        1.18,
+        0.41
+      ],
+      "half_extents_m": [
+        0.62,
+        0.32,
+        0.11
+      ],
+      "rotation_deg": [
+        -30,
+        0,
+        0
+      ],
+      "damage_zone": "roof",
+      "aero_zone": "front",
+      "damage_resistance": 3,
+      "dent_radius_m": 0.4
+    },
+    {
+      "id": "cabin.roof",
+      "center_m": [
+        0,
+        1.36,
+        -0.33
+      ],
+      "half_extents_m": [
+        0.55,
+        0.11,
+        0.51
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "roof",
+      "aero_zone": "roof",
+      "damage_resistance": 3,
+      "dent_radius_m": 0.65
+    },
+    {
+      "id": "cabin.rear_window",
+      "center_m": [
+        0,
+        1.16,
+        -0.9
+      ],
+      "half_extents_m": [
+        0.59,
+        0.22,
+        0.12
+      ],
+      "rotation_deg": [
+        32,
+        0,
+        0
+      ],
+      "damage_zone": "roof",
+      "aero_zone": "rear",
+      "damage_resistance": 2.2,
+      "dent_radius_m": 0.4
+    },
+    {
+      "id": "rear.deck",
+      "center_m": [
+        0,
+        0.86,
+        -1.34
+      ],
+      "half_extents_m": [
+        0.66,
+        0.21,
+        0.32
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "rear",
+      "aero_zone": "rear",
+      "damage_resistance": 1.4,
+      "dent_radius_m": 0.55
+    },
+    {
+      "id": "rear.bumper",
+      "center_m": [
+        0,
+        0.62,
+        -1.96
+      ],
+      "half_extents_m": [
+        0.77,
+        0.17,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "rear",
+      "aero_zone": "rear",
+      "damage_resistance": 0.75,
+      "dent_radius_m": 0.4
+    },
+    {
+      "id": "sill.left",
+      "center_m": [
+        0.77,
+        0.48,
+        -0.14
+      ],
+      "half_extents_m": [
+        0.1,
+        0.14,
+        0.68
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "left",
+      "aero_zone": "side",
+      "damage_resistance": 2,
+      "dent_radius_m": 0.38
+    },
+    {
+      "id": "sill.right",
+      "center_m": [
+        -0.77,
+        0.48,
+        -0.14
+      ],
+      "half_extents_m": [
+        0.1,
+        0.14,
+        0.68
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "right",
+      "aero_zone": "side",
+      "damage_resistance": 2,
+      "dent_radius_m": 0.38
+    },
+    {
+      "id": "arch.front.left.upper",
+      "center_m": [
+        0.74,
+        0.97,
+        1.37
+      ],
+      "half_extents_m": [
+        0.12,
+        0.13,
+        0.37
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "left",
+      "aero_zone": "front",
+      "damage_resistance": 0.8,
+      "dent_radius_m": 0.35
+    },
+    {
+      "id": "arch.front.right.upper",
+      "center_m": [
+        -0.74,
+        0.97,
+        1.37
+      ],
+      "half_extents_m": [
+        0.12,
+        0.13,
+        0.37
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "right",
+      "aero_zone": "front",
+      "damage_resistance": 0.8,
+      "dent_radius_m": 0.35
+    },
+    {
+      "id": "arch.rear.left.upper",
+      "center_m": [
+        0.75,
+        0.97,
+        -1.35
+      ],
+      "half_extents_m": [
+        0.13,
+        0.14,
+        0.35
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "left",
+      "aero_zone": "rear",
+      "damage_resistance": 1.1,
+      "dent_radius_m": 0.4
+    },
+    {
+      "id": "arch.rear.right.upper",
+      "center_m": [
+        -0.75,
+        0.97,
+        -1.35
+      ],
+      "half_extents_m": [
+        0.13,
+        0.14,
+        0.35
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "right",
+      "aero_zone": "rear",
+      "damage_resistance": 1.1,
+      "dent_radius_m": 0.4
+    },
+    {
+      "id": "wing.rear",
+      "center_m": [
+        0,
+        1.42,
+        -1.92
+      ],
+      "half_extents_m": [
+        0.82,
+        0.035,
+        0.18
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "damage_zone": "rear",
+      "aero_zone": "rear",
+      "damage_resistance": 0.6,
+      "dent_radius_m": 0.5
+    }
+  ]
+}

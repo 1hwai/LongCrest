@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://bbhxrlch4l76p"]
+
+[ext_resource type="PackedScene" uid="uid://blao4d1yg1p8w" path="res://Assets/World/HimosRoad01.glb" id="1"]
+[ext_resource type="PackedScene" uid="uid://c53v2xvron13p" path="res://Assets/World/HimosRoad02.glb" id="2"]
+[ext_resource type="PackedScene" uid="uid://bwwtbe7vatfge" path="res://Assets/World/HimosRoad03.glb" id="3"]
+[ext_resource type="PackedScene" uid="uid://c2118o6ou11ql" path="res://Assets/World/HimosRoad04.glb" id="4"]
+[ext_resource type="PackedScene" uid="uid://cyvbfd05vcudk" path="res://Assets/World/HimosRoad05.glb" id="5"]
+[ext_resource type="PackedScene" uid="uid://bdvq7hndonmur" path="res://Assets/World/HimosRoad06.glb" id="6"]
+[ext_resource type="PackedScene" uid="uid://7fyud8nsk2oe" path="res://Assets/World/HimosRoad07.glb" id="7"]
+[ext_resource type="PackedScene" uid="uid://cqg3brx47qiab" path="res://Assets/World/HimosTerrain01.glb" id="8"]
+[ext_resource type="PackedScene" uid="uid://bnrpvlvoa825t" path="res://Assets/World/HimosTerrain02.glb" id="9"]
+[ext_resource type="PackedScene" uid="uid://vaj7txr66is" path="res://Assets/World/HimosTerrain03.glb" id="10"]
+[ext_resource type="PackedScene" uid="uid://c1vd4ef506nic" path="res://Assets/World/HimosTerrain04.glb" id="11"]
+[ext_resource type="PackedScene" uid="uid://ef6tgnxpsxjx" path="res://Assets/World/HimosTerrain05.glb" id="12"]
+[ext_resource type="PackedScene" uid="uid://dctgjplebsefo" path="res://Assets/World/HimosTerrain06.glb" id="13"]
+[ext_resource type="PackedScene" uid="uid://vulgbwdrylqm" path="res://Assets/World/HimosTerrain07.glb" id="14"]
+[ext_resource type="PackedScene" uid="uid://dbpygmn5iyu50" path="res://Assets/World/HimosTerrain08.glb" id="15"]
+[ext_resource type="PackedScene" uid="uid://0bw5uax3ghfo" path="res://Assets/World/HimosTerrain09.glb" id="16"]
+[ext_resource type="PackedScene" uid="uid://cun17ufly7qfs" path="res://Assets/World/HimosTerrain10.glb" id="17"]
+[ext_resource type="PackedScene" uid="uid://b2cjln4fommrg" path="res://Assets/World/HimosTerrain11.glb" id="18"]
+[ext_resource type="PackedScene" uid="uid://ds5u5yqr5bd0l" path="res://Assets/World/HimosTerrain12.glb" id="19"]
+[ext_resource type="PackedScene" uid="uid://c5bfk7f87m8ux" path="res://Assets/World/HimosTerrain13.glb" id="20"]
+[ext_resource type="PackedScene" uid="uid://djyw6mk30aevp" path="res://Assets/World/HimosTerrain14.glb" id="21"]
+[ext_resource type="PackedScene" uid="uid://ixuy43u8ugri" path="res://Assets/World/HimosTerrain15.glb" id="22"]
+[ext_resource type="PackedScene" uid="uid://co6ef2yy1vv6y" path="res://Assets/World/HimosTerrain16.glb" id="23"]
+[ext_resource type="PackedScene" uid="uid://dsaxctxvfcpqv" path="res://Assets/World/HimosTerrain17.glb" id="24"]
+[ext_resource type="PackedScene" uid="uid://cone4thtf7kje" path="res://Assets/World/HimosTerrain18.glb" id="25"]
+[ext_resource type="PackedScene" uid="uid://qgfsoj0ks5y8" path="res://Assets/World/HimosTerrain19.glb" id="26"]
+[ext_resource type="PackedScene" uid="uid://d2bj8qf7i71q2" path="res://Assets/World/HimosTerrain20.glb" id="27"]
+[ext_resource type="PackedScene" uid="uid://ch0si4rda53id" path="res://Assets/World/HimosTerrain21.glb" id="28"]
+[ext_resource type="PackedScene" uid="uid://cwuhljbvl4anb" path="res://Assets/World/HimosTerrain22.glb" id="29"]
+[ext_resource type="PackedScene" uid="uid://tneh1rrm77xq" path="res://Assets/World/HimosTerrain23.glb" id="30"]
+[ext_resource type="PackedScene" uid="uid://7m3p8q6k8kg8" path="res://Assets/World/HimosTerrain24.glb" id="31"]
+[ext_resource type="PackedScene" uid="uid://b4cr4pfayw17o" path="res://Assets/World/HimosTerrain25.glb" id="32"]
+[ext_resource type="PackedScene" uid="uid://dp4ucypefsg8t" path="res://Assets/World/HimosTerrain26.glb" id="33"]
+[ext_resource type="PackedScene" uid="uid://1w0a42y4dau6" path="res://Assets/World/HimosTerrain27.glb" id="34"]
+[ext_resource type="PackedScene" uid="uid://87u8a226jyxm" path="res://Assets/World/HimosTerrain28.glb" id="35"]
+[ext_resource type="PackedScene" uid="uid://cot8jn7lv2qk4" path="res://Assets/World/HimosTerrain29.glb" id="36"]
+[ext_resource type="PackedScene" uid="uid://c2iqtvetkols3" path="res://Assets/World/HimosTerrain30.glb" id="37"]
+[ext_resource type="PackedScene" uid="uid://dkrsvcveq0ico" path="res://Assets/World/HimosTerrain31.glb" id="38"]
+[ext_resource type="PackedScene" uid="uid://b8x2qjbgsumns" path="res://Assets/World/HimosTerrain32.glb" id="39"]
+[ext_resource type="PackedScene" uid="uid://cgvv6ppue24vk" path="res://Assets/World/HimosTerrain33.glb" id="40"]
+[ext_resource type="PackedScene" uid="uid://crckocumqik4l" path="res://Assets/World/HimosTerrain34.glb" id="41"]
+[ext_resource type="PackedScene" uid="uid://b411cx1lpkm65" path="res://Assets/World/HimosTerrain35.glb" id="42"]
+[ext_resource type="PackedScene" uid="uid://jlh4n7tg5uok" path="res://Assets/World/HimosTerrain36.glb" id="43"]
+[ext_resource type="PackedScene" uid="uid://cu5uwdt6tfhi" path="res://Assets/World/HimosTerrain37.glb" id="44"]
+[ext_resource type="PackedScene" uid="uid://dgey30ahbrxci" path="res://Assets/World/HimosTerrain38.glb" id="45"]
+[ext_resource type="Script" uid="uid://dx57egdglyrtl" path="res://Scripts/World/FinlandSurfaceGrip.gd" id="surface_grip"]
+
+[node name="FinlandWorld" type="Node3D" unique_id=1676280018]
+script = ExtResource("surface_grip")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=586401310]
+
+[node name="HimosTerrain01" parent="Terrain" unique_id=901923573 instance=ExtResource("8")]
+
+[node name="HimosTerrain02" parent="Terrain" unique_id=893630997 instance=ExtResource("9")]
+
+[node name="HimosTerrain03" parent="Terrain" unique_id=430190842 instance=ExtResource("10")]
+
+[node name="HimosTerrain04" parent="Terrain" unique_id=1504715935 instance=ExtResource("11")]
+
+[node name="HimosTerrain05" parent="Terrain" unique_id=103603791 instance=ExtResource("12")]
+
+[node name="HimosTerrain06" parent="Terrain" unique_id=1883343334 instance=ExtResource("13")]
+
+[node name="HimosTerrain07" parent="Terrain" unique_id=122310809 instance=ExtResource("14")]
+
+[node name="HimosTerrain08" parent="Terrain" unique_id=221268945 instance=ExtResource("15")]
+
+[node name="HimosTerrain09" parent="Terrain" unique_id=1639845688 instance=ExtResource("16")]
+
+[node name="HimosTerrain10" parent="Terrain" unique_id=307252562 instance=ExtResource("17")]
+
+[node name="HimosTerrain11" parent="Terrain" unique_id=1609843863 instance=ExtResource("18")]
+
+[node name="HimosTerrain12" parent="Terrain" unique_id=212159512 instance=ExtResource("19")]
+
+[node name="HimosTerrain13" parent="Terrain" unique_id=1961476786 instance=ExtResource("20")]
+
+[node name="HimosTerrain14" parent="Terrain" unique_id=929533843 instance=ExtResource("21")]
+
+[node name="HimosTerrain15" parent="Terrain" unique_id=1464576842 instance=ExtResource("22")]
+
+[node name="HimosTerrain16" parent="Terrain" unique_id=138644486 instance=ExtResource("23")]
+
+[node name="HimosTerrain17" parent="Terrain" unique_id=95717988 instance=ExtResource("24")]
+
+[node name="HimosTerrain18" parent="Terrain" unique_id=1841682054 instance=ExtResource("25")]
+
+[node name="HimosTerrain19" parent="Terrain" unique_id=1435256902 instance=ExtResource("26")]
+
+[node name="HimosTerrain20" parent="Terrain" unique_id=995246284 instance=ExtResource("27")]
+
+[node name="HimosTerrain21" parent="Terrain" unique_id=1631349841 instance=ExtResource("28")]
+
+[node name="HimosTerrain22" parent="Terrain" unique_id=1252698325 instance=ExtResource("29")]
+
+[node name="HimosTerrain23" parent="Terrain" unique_id=379712555 instance=ExtResource("30")]
+
+[node name="HimosTerrain24" parent="Terrain" unique_id=1396569700 instance=ExtResource("31")]
+
+[node name="HimosTerrain25" parent="Terrain" unique_id=1798012481 instance=ExtResource("32")]
+
+[node name="HimosTerrain26" parent="Terrain" unique_id=375505829 instance=ExtResource("33")]
+
+[node name="HimosTerrain27" parent="Terrain" unique_id=770097666 instance=ExtResource("34")]
+
+[node name="HimosTerrain28" parent="Terrain" unique_id=406407051 instance=ExtResource("35")]
+
+[node name="HimosTerrain29" parent="Terrain" unique_id=1981981820 instance=ExtResource("36")]
+
+[node name="HimosTerrain30" parent="Terrain" unique_id=1108436664 instance=ExtResource("37")]
+
+[node name="HimosTerrain31" parent="Terrain" unique_id=1783879679 instance=ExtResource("38")]
+
+[node name="HimosTerrain32" parent="Terrain" unique_id=1492771942 instance=ExtResource("39")]
+
+[node name="HimosTerrain33" parent="Terrain" unique_id=1821621390 instance=ExtResource("40")]
+
+[node name="HimosTerrain34" parent="Terrain" unique_id=1796853706 instance=ExtResource("41")]
+
+[node name="HimosTerrain35" parent="Terrain" unique_id=2083450194 instance=ExtResource("42")]
+
+[node name="HimosTerrain36" parent="Terrain" unique_id=1509721263 instance=ExtResource("43")]
+
+[node name="HimosTerrain37" parent="Terrain" unique_id=1492205355 instance=ExtResource("44")]
+
+[node name="HimosTerrain38" parent="Terrain" unique_id=1677789573 instance=ExtResource("45")]
+
+[node name="Road" type="Node3D" parent="." unique_id=1099733750]
+
+[node name="HimosRoad01" parent="Road" unique_id=299045379 instance=ExtResource("1")]
+
+[node name="HimosRoad02" parent="Road" unique_id=1268512275 instance=ExtResource("2")]
+
+[node name="HimosRoad03" parent="Road" unique_id=1593630998 instance=ExtResource("3")]
+
+[node name="HimosRoad04" parent="Road" unique_id=75271352 instance=ExtResource("4")]
+
+[node name="HimosRoad05" parent="Road" unique_id=1243376777 instance=ExtResource("5")]
+
+[node name="HimosRoad06" parent="Road" unique_id=852641085 instance=ExtResource("6")]
+
+[node name="HimosRoad07" parent="Road" unique_id=1916077820 instance=ExtResource("7")]

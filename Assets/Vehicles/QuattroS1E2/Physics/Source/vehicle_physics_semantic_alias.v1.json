@@ -1,0 +1,3541 @@
+{
+  "schema": "drivetest.vehicle_physics_semantic_alias.v1",
+  "vehicle_id": "audi_quattro_s1e2",
+  "description": "Vehicle-specific reviewed aliases for the refreshed vehicle.physics.blend SHA; mappings are review-only and do not authorize baking. Effective collection visibility, generation lineage and successor links reviewed for the 558-mesh current source. Effective collection visibility, generation lineage and successor links reviewed for the 558-mesh current source. Effective collection visibility, generation lineage and successor links reviewed for the 558-mesh current source. Effective collection visibility, generation lineage and successor links reviewed for the 558-mesh current source. Effective collection visibility, generation lineage and successor links reviewed for the 558-mesh current source.",
+  "rules": [
+    {
+      "pattern": "^Wheel_(FL|FR|RL|RR)__Object_35$",
+      "assembly_id": "WHEEL_{corner}",
+      "material_region": "tire_composite_effective",
+      "material": "whole-tire composite effective-density proxy; not solid-filled volume",
+      "density_reference_kg_m3": 1310,
+      "evidence": "Wheel-qualified Object_35 is a separate tire mesh and is explicitly retained in its corner WHEEL group; 1,310 kg/m3 is an approximate whole-tire effective proxy, not a density to fill the outer bounding volume."
+    },
+    {
+      "pattern": "(?i)(cv_|halfshaft|prop_shaft|differential|gearbox|bellhousing)",
+      "assembly_id": "TRANSMISSION_DRIVELINE",
+      "evidence": "part token; rotating shaft/housing movement remains unresolved per object"
+    },
+    {
+      "pattern": "(?i)(turbo|k27|compressor|turbine|downpipe)",
+      "assembly_id": "TURBO",
+      "evidence": "part token"
+    },
+    {
+      "pattern": "(?i)(intake|plenum|injector|fuel_rail|charge_pipe)",
+      "assembly_id": "INTAKE_FUEL",
+      "evidence": "part token"
+    },
+    {
+      "pattern": "(?i)(exhaust|header|collector)",
+      "assembly_id": "EXHAUST",
+      "evidence": "part token"
+    },
+    {
+      "pattern": "(?i)(radiator|cooler|coolingfan|fan_hub|coolant|oil_line|duct)",
+      "assembly_id": "COOLING_LINES",
+      "evidence": "part token; rear radiator versus front intercooler distinguished by exact token/location"
+    },
+    {
+      "pattern": "(?i)(engine|cylinder_head|valve_cover|ignition)",
+      "assembly_id": "ENGINE",
+      "evidence": "part token"
+    },
+    {
+      "pattern": "(?i)(door|window|glass)",
+      "assembly_id": "DOORS_GLAZING",
+      "evidence": "part token; structural door and separate glass ownership must be confirmed"
+    },
+    {
+      "pattern": "(?i)(bonnet|hood)",
+      "assembly_id": "BONNET",
+      "evidence": "part token; FIA B-264 category is plastic, exact E2 material build-up unverified"
+    },
+    {
+      "pattern": "(?i)(chassis|monocoque|rollcage)",
+      "assembly_id": "CHASSIS",
+      "evidence": "part token or reviewed body role; check overlap among visual shell regions"
+    },
+    {
+      "pattern": "(?i)(seat|steeringwheel|interior)",
+      "assembly_id": "INTERIOR_SAFETY",
+      "evidence": "part token"
+    }
+  ],
+  "objects": {
+    "Brake_Caliper_FL": {
+      "assembly_id": "UPRIGHT_FL",
+      "mass_owner": "UPRIGHT_FL",
+      "motion_group": "UPRIGHT_FL",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "brake caliper fixed to the corner upright/steering knuckle; it does not spin with the wheel",
+      "material_region": "brake_caliper_cast_metal_proxy",
+      "material": "cast iron or aluminum caliper; low-alloy steel density proxy pending material evidence",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Exact split object Brake_Caliper_FL; world bounds place it at the matching corner; parent chain is RunningGear_Fixed. This supports upright-fixed, non-wheel-spin assignment. Material remains unverified."
+    },
+    "Bearing_FL": {
+      "assembly_id": "UPRIGHT_FL",
+      "mass_owner": "UPRIGHT_FL",
+      "motion_group": "UPRIGHT_FL_BEARING_ASSEMBLY_LUMPED",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "corner wheel-bearing assembly represented by one unsplit mesh; lumped into upright budget pending race split",
+      "material_region": "bearing_steel_proxy",
+      "material": "bearing steel proxy; inner/outer races and rolling elements are not separately named",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_BEARING_RACE_SPLIT_UNRESOLVED",
+      "evidence": "Exact split object Bearing_FL; dimensions and world bounds locate one bearing-sized annular assembly at matching corner. It is a single Blender object under RunningGear_Unassigned, with no race-level names or parent hierarchy. Object-level inventory cannot prove whether internal mesh islands separate the races. For this review draft, count its mass once in the corner upright budget; wheel-spin inertia attribution remains unresolved."
+    },
+    "Brake_Caliper_FR": {
+      "assembly_id": "UPRIGHT_FR",
+      "mass_owner": "UPRIGHT_FR",
+      "motion_group": "UPRIGHT_FR",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "brake caliper fixed to the corner upright/steering knuckle; it does not spin with the wheel",
+      "material_region": "brake_caliper_cast_metal_proxy",
+      "material": "cast iron or aluminum caliper; low-alloy steel density proxy pending material evidence",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Exact split object Brake_Caliper_FR; world bounds place it at the matching corner; parent chain is RunningGear_Fixed. This supports upright-fixed, non-wheel-spin assignment. Material remains unverified."
+    },
+    "Bearing_FR": {
+      "assembly_id": "UPRIGHT_FR",
+      "mass_owner": "UPRIGHT_FR",
+      "motion_group": "UPRIGHT_FR_BEARING_ASSEMBLY_LUMPED",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "corner wheel-bearing assembly represented by one unsplit mesh; lumped into upright budget pending race split",
+      "material_region": "bearing_steel_proxy",
+      "material": "bearing steel proxy; inner/outer races and rolling elements are not separately named",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_BEARING_RACE_SPLIT_UNRESOLVED",
+      "evidence": "Exact split object Bearing_FR; dimensions and world bounds locate one bearing-sized annular assembly at matching corner. It is a single Blender object under RunningGear_Unassigned, with no race-level names or parent hierarchy. Object-level inventory cannot prove whether internal mesh islands separate the races. For this review draft, count its mass once in the corner upright budget; wheel-spin inertia attribution remains unresolved."
+    },
+    "Brake_Caliper_RL": {
+      "assembly_id": "UPRIGHT_RL",
+      "mass_owner": "UPRIGHT_RL",
+      "motion_group": "UPRIGHT_RL",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "brake caliper fixed to the corner upright/steering knuckle; it does not spin with the wheel",
+      "material_region": "brake_caliper_cast_metal_proxy",
+      "material": "cast iron or aluminum caliper; low-alloy steel density proxy pending material evidence",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Exact split object Brake_Caliper_RL; world bounds place it at the matching corner; parent chain is RunningGear_Fixed. This supports upright-fixed, non-wheel-spin assignment. Material remains unverified."
+    },
+    "Bearing_RL": {
+      "assembly_id": "UPRIGHT_RL",
+      "mass_owner": "UPRIGHT_RL",
+      "motion_group": "UPRIGHT_RL_BEARING_ASSEMBLY_LUMPED",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "corner wheel-bearing assembly represented by one unsplit mesh; lumped into upright budget pending race split",
+      "material_region": "bearing_steel_proxy",
+      "material": "bearing steel proxy; inner/outer races and rolling elements are not separately named",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_BEARING_RACE_SPLIT_UNRESOLVED",
+      "evidence": "Exact split object Bearing_RL; dimensions and world bounds locate one bearing-sized annular assembly at matching corner. It is a single Blender object under RunningGear_Unassigned, with no race-level names or parent hierarchy. Object-level inventory cannot prove whether internal mesh islands separate the races. For this review draft, count its mass once in the corner upright budget; wheel-spin inertia attribution remains unresolved."
+    },
+    "Brake_Caliper_RR": {
+      "assembly_id": "UPRIGHT_RR",
+      "mass_owner": "UPRIGHT_RR",
+      "motion_group": "UPRIGHT_RR",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "brake caliper fixed to the corner upright/steering knuckle; it does not spin with the wheel",
+      "material_region": "brake_caliper_cast_metal_proxy",
+      "material": "cast iron or aluminum caliper; low-alloy steel density proxy pending material evidence",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Exact split object Brake_Caliper_RR; world bounds place it at the matching corner; parent chain is RunningGear_Fixed. This supports upright-fixed, non-wheel-spin assignment. Material remains unverified."
+    },
+    "Bearing_RR": {
+      "assembly_id": "UPRIGHT_RR",
+      "mass_owner": "UPRIGHT_RR",
+      "motion_group": "UPRIGHT_RR_BEARING_ASSEMBLY_LUMPED",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "corner wheel-bearing assembly represented by one unsplit mesh; lumped into upright budget pending race split",
+      "material_region": "bearing_steel_proxy",
+      "material": "bearing steel proxy; inner/outer races and rolling elements are not separately named",
+      "density_reference_kg_m3": 7850,
+      "confidence": "low",
+      "mass_contribution": "COUNT_ONCE_WITH_UPRIGHT_ASSEMBLY_BUDGET",
+      "mass_model": "INCLUDED_IN_UPRIGHT_GROUP_BUDGET_BEARING_RACE_SPLIT_UNRESOLVED",
+      "evidence": "Exact split object Bearing_RR; dimensions and world bounds locate one bearing-sized annular assembly at matching corner. It is a single Blender object under RunningGear_Unassigned, with no race-level names or parent hierarchy. Object-level inventory cannot prove whether internal mesh islands separate the races. For this review draft, count its mass once in the corner upright budget; wheel-spin inertia attribution remains unresolved."
+    },
+    "Bearing": {
+      "assembly_id": "LEGACY_ZERO_GEOMETRY_PLACEHOLDER",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "HELPER_OR_PIVOT",
+      "function": "legacy unsuffixed empty mesh placeholder, superseded in scene organization by corner-specific objects",
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY",
+      "evidence": "Inventory reports zero vertices and zero faces; do not count as physical geometry. Corner-specific objects are separately traced."
+    },
+    "Object_16": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_17": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_18": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_19": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_20": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_22": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_23": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_24": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_25": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_26": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_30": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_32": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_33": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_35": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_37": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_38": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_39": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_40": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_41": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Object_42": {
+      "assembly_id": "USER_EXCLUDED_DECORATION",
+      "mass_owner": null,
+      "motion_group": null,
+      "review_status": "EXCLUDED_DECORATION",
+      "function": "user-designated low-mass decorative mesh excluded from individual mass integration",
+      "mass_contribution": "EXCLUDED_BY_USER_SCOPE",
+      "mass_model": "NO_MASS_BY_USER_SCOPE",
+      "evidence": "User explicitly designated plain Object_* meshes as low-mass decoration. This exact-name rule does not match Wheel_*__Object_*; separate wheel/tire/rim meshes remain included."
+    },
+    "Wheel_FL__Object_35": {
+      "assembly_id": "WHEEL_FL",
+      "mass_owner": "WHEEL_FL",
+      "motion_group": "WHEEL_FL_SPIN",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "separate tire mesh, retained in wheel-spinning corner mass group",
+      "material_region": "tire_composite_effective",
+      "material": "whole-tire composite effective-density proxy; not solid-filled volume",
+      "density_reference_kg_m3": 1310,
+      "confidence": "low",
+      "evidence": "Wheel-qualified Object_35 is a separate tire mesh and is explicitly retained in its corner WHEEL group; 1,310 kg/m3 is an approximate whole-tire effective proxy, not a density to fill the outer bounding volume."
+    },
+    "Wheel_FR__Object_35": {
+      "assembly_id": "WHEEL_FR",
+      "mass_owner": "WHEEL_FR",
+      "motion_group": "WHEEL_FR_SPIN",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "separate tire mesh, retained in wheel-spinning corner mass group",
+      "material_region": "tire_composite_effective",
+      "material": "whole-tire composite effective-density proxy; not solid-filled volume",
+      "density_reference_kg_m3": 1310,
+      "confidence": "low",
+      "evidence": "Wheel-qualified Object_35 is a separate tire mesh and is explicitly retained in its corner WHEEL group; 1,310 kg/m3 is an approximate whole-tire effective proxy, not a density to fill the outer bounding volume."
+    },
+    "Wheel_RL__Object_35": {
+      "assembly_id": "WHEEL_RL",
+      "mass_owner": "WHEEL_RL",
+      "motion_group": "WHEEL_RL_SPIN",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "separate tire mesh, retained in wheel-spinning corner mass group",
+      "material_region": "tire_composite_effective",
+      "material": "whole-tire composite effective-density proxy; not solid-filled volume",
+      "density_reference_kg_m3": 1310,
+      "confidence": "low",
+      "evidence": "Wheel-qualified Object_35 is a separate tire mesh and is explicitly retained in its corner WHEEL group; 1,310 kg/m3 is an approximate whole-tire effective proxy, not a density to fill the outer bounding volume."
+    },
+    "Wheel_RR__Object_35": {
+      "assembly_id": "WHEEL_RR",
+      "mass_owner": "WHEEL_RR",
+      "motion_group": "WHEEL_RR_SPIN",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "separate tire mesh, retained in wheel-spinning corner mass group",
+      "material_region": "tire_composite_effective",
+      "material": "whole-tire composite effective-density proxy; not solid-filled volume",
+      "density_reference_kg_m3": 1310,
+      "confidence": "low",
+      "evidence": "Wheel-qualified Object_35 is a separate tire mesh and is explicitly retained in its corner WHEEL group; 1,310 kg/m3 is an approximate whole-tire effective proxy, not a density to fill the outer bounding volume."
+    },
+    "DTG_AntirollBar_F": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_AntirollBar_F.001",
+        "DTG_AntirollBar_F.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_AntirollBar_F.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_AntirollBar_F.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_AntirollBar_R": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_AntirollBar_R.001",
+        "DTG_AntirollBar_R.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_AntirollBar_R.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_AntirollBar_R.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_BallJoint_FL.001",
+        "DTG_BallJoint_FL.002",
+        "DT4_Lower_BallJoint_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_BallJoint_FL.002",
+        "DT4_Lower_BallJoint_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_BallJoint_FR.001",
+        "DTG_BallJoint_FR.002",
+        "DT4_Lower_BallJoint_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_BallJoint_FR.002",
+        "DT4_Lower_BallJoint_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_BallJoint_RL.001",
+        "DTG_BallJoint_RL.002",
+        "DT4_Lower_BallJoint_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_BallJoint_RL.002",
+        "DT4_Lower_BallJoint_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_BallJoint_RR.001",
+        "DTG_BallJoint_RR.002",
+        "DT4_Lower_BallJoint_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_BallJoint_RR.002",
+        "DT4_Lower_BallJoint_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Axle_FL.001",
+        "DTG_CV_Axle_FL.002",
+        "DT4_HalfShaft_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Axle_FL.002",
+        "DT4_HalfShaft_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_FR": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_CV_Axle_FR.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_FR.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_CV_Axle_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_RL": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_CV_Axle_RL.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_RL.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_CV_Axle_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Axle_RR.001",
+        "DTG_CV_Axle_RR.002",
+        "DT4_HalfShaft_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Axle_RR.002",
+        "DT4_HalfShaft_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FL_Inboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FL_Inboard.001",
+        "DTG_CV_Boot_FL_Inboard.002",
+        "DT4_CV_Boot_Inboard_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FL_Inboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FL_Inboard.002",
+        "DT4_CV_Boot_Inboard_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FL_Outboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FL_Outboard.001",
+        "DTG_CV_Boot_FL_Outboard.002",
+        "DT4_CV_Boot_Outboard_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FL_Outboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FL_Outboard.002",
+        "DT4_CV_Boot_Outboard_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FR_Inboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FR_Inboard.001",
+        "DTG_CV_Boot_FR_Inboard.002",
+        "DT4_CV_Boot_Inboard_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FR_Inboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FR_Inboard.002",
+        "DT4_CV_Boot_Inboard_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FR_Outboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FR_Outboard.001",
+        "DTG_CV_Boot_FR_Outboard.002",
+        "DT4_CV_Boot_Outboard_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FR_Outboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_FR_Outboard.002",
+        "DT4_CV_Boot_Outboard_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RL_Inboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RL_Inboard.001",
+        "DTG_CV_Boot_RL_Inboard.002",
+        "DT4_CV_Boot_Inboard_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RL_Inboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RL_Inboard.002",
+        "DT4_CV_Boot_Inboard_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RL_Outboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RL_Outboard.001",
+        "DTG_CV_Boot_RL_Outboard.002",
+        "DT4_CV_Boot_Outboard_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RL_Outboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RL_Outboard.002",
+        "DT4_CV_Boot_Outboard_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RR_Inboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RR_Inboard.001",
+        "DTG_CV_Boot_RR_Inboard.002",
+        "DT4_CV_Boot_Inboard_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RR_Inboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RR_Inboard.002",
+        "DT4_CV_Boot_Inboard_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RR_Outboard": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RR_Outboard.001",
+        "DTG_CV_Boot_RR_Outboard.002",
+        "DT4_CV_Boot_Outboard_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RR_Outboard.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_CV_Boot_RR_Outboard.002",
+        "DT4_CV_Boot_Outboard_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Center_Differential": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Center_Differential.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Center_Differential.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Center_Differential"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Charge_Pipe_1": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Charge_Pipe_1.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Charge_Pipe_1.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Charge_Pipe_TurboToIC",
+        "DTG_Charge_Pipe_ICToIntake"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Charge_Pipe_2": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Charge_Pipe_2.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Charge_Pipe_2.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Charge_Pipe_TurboToIC",
+        "DTG_Charge_Pipe_ICToIntake"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Clutch_Bellhousing": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Clutch_Bellhousing.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Clutch_Bellhousing.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Clutch_Bellhousing"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Cylinder_Head_DOHC_20V": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Cylinder_Head_DOHC_20V.001",
+        "DTG_Cylinder_Head_DOHC_20V.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Cylinder_Head_DOHC_20V.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Cylinder_Head_DOHC_20V.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Engine_Block_I5_2110cc": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Engine_Block_I5_2110cc.001",
+        "DTG_Engine_Block_I5_2110cc.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Engine_Block_I5_2110cc.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Engine_Block_I5_2110cc.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_1": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_1.001",
+        "DTG_Exhaust_Header_1.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_1.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_1.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_2": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_2.001",
+        "DTG_Exhaust_Header_2.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_2.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_2.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_3": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_3.001",
+        "DTG_Exhaust_Header_3.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_3.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_3.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_4": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_4.001",
+        "DTG_Exhaust_Header_4.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_4.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_4.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_5": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_5.001",
+        "DTG_Exhaust_Header_5.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_5.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Exhaust_Header_5.002",
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_F_Differential_Housing": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_F_Differential_Housing.001",
+        "DTG_F_Differential_Housing.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_F_Differential_Housing.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_F_Differential_Housing.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_F_Differential_Input": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_F_Differential_Input.001",
+        "DTG_F_Differential_Input.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_F_Differential_Input.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_F_Differential_Input.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Fuel_Rail": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Fuel_Rail.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Fuel_Rail.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Fuel_Rail"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Gearbox_Casing": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Gearbox_Casing.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Gearbox_Casing.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Gearbox_Casing"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_1": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Ignition_1.001",
+        "DTG_Ignition_1.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_1.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Ignition_1.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_2": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Ignition_2.001",
+        "DTG_Ignition_2.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_2.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Ignition_2.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_3": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Ignition_3.001",
+        "DTG_Ignition_3.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_3.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Ignition_3.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_4": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Ignition_4.001",
+        "DTG_Ignition_4.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_4.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Ignition_4.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_5": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Ignition_5.001",
+        "DTG_Ignition_5.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Ignition_5.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Ignition_5.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Intake_Manifold": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Intake_Manifold.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Intake_Manifold.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Intake_Manifold"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Intercooler_Core_APPROX": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Intercooler_Core_APPROX.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Intercooler_Core_APPROX.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Intercooler_Core_FRONT_APPROX"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_FL.001",
+        "DTG_Lower_ControlArm_Aft_FL.002",
+        "DT4_Wishbone_RearLeg_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_FL.002",
+        "DT4_Wishbone_RearLeg_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_FR.001",
+        "DTG_Lower_ControlArm_Aft_FR.002",
+        "DT4_Wishbone_RearLeg_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_FR.002",
+        "DT4_Wishbone_RearLeg_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_RL.001",
+        "DTG_Lower_ControlArm_Aft_RL.002",
+        "DT4_Wishbone_RearLeg_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_RL.002",
+        "DT4_Wishbone_RearLeg_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_RR.001",
+        "DTG_Lower_ControlArm_Aft_RR.002",
+        "DT4_Wishbone_RearLeg_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Aft_RR.002",
+        "DT4_Wishbone_RearLeg_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_FL.001",
+        "DTG_Lower_ControlArm_Bridge_FL.002",
+        "DT4_Wishbone_Bridge_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_FL.002",
+        "DT4_Wishbone_Bridge_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_FR.001",
+        "DTG_Lower_ControlArm_Bridge_FR.002",
+        "DT4_Wishbone_Bridge_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_FR.002",
+        "DT4_Wishbone_Bridge_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_RL.001",
+        "DTG_Lower_ControlArm_Bridge_RL.002",
+        "DT4_Wishbone_Bridge_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_RL.002",
+        "DT4_Wishbone_Bridge_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_RR.001",
+        "DTG_Lower_ControlArm_Bridge_RR.002",
+        "DT4_Wishbone_Bridge_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Bridge_RR.002",
+        "DT4_Wishbone_Bridge_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_FL.001",
+        "DTG_Lower_ControlArm_Fwd_FL.002",
+        "DT4_Wishbone_FrontLeg_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_FL.002",
+        "DT4_Wishbone_FrontLeg_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_FR.001",
+        "DTG_Lower_ControlArm_Fwd_FR.002",
+        "DT4_Wishbone_FrontLeg_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_FR.002",
+        "DT4_Wishbone_FrontLeg_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_RL.001",
+        "DTG_Lower_ControlArm_Fwd_RL.002",
+        "DT4_Wishbone_FrontLeg_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_RL.002",
+        "DT4_Wishbone_FrontLeg_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_RR.001",
+        "DTG_Lower_ControlArm_Fwd_RR.002",
+        "DT4_Wishbone_FrontLeg_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Lower_ControlArm_Fwd_RR.002",
+        "DT4_Wishbone_FrontLeg_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Prop_Shaft_CV_0": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Prop_Shaft_CV_0.001",
+        "DTG_Prop_Shaft_CV_0.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Prop_Shaft_CV_0.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Prop_Shaft_CV_0.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Prop_Shaft_CV_1": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Prop_Shaft_CV_1.001",
+        "DTG_Prop_Shaft_CV_1.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Prop_Shaft_CV_1.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Prop_Shaft_CV_1.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Prop_Shaft_Center": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Prop_Shaft_Center.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Prop_Shaft_Center.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Prop_Shaft_Center"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_R_Differential_Housing": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_R_Differential_Housing.001",
+        "DTG_R_Differential_Housing.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_R_Differential_Housing.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_R_Differential_Housing.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_R_Differential_Input": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_R_Differential_Input.001",
+        "DTG_R_Differential_Input.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_R_Differential_Input.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_R_Differential_Input.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Rear_ToeLink_RL": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Rear_ToeLink_RL.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Rear_ToeLink_RL.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Rear_ToeLink_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Rear_ToeLink_RR": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Rear_ToeLink_RR.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Rear_ToeLink_RR.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Rear_ToeLink_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_FL.001",
+        "DTG_SteeringKnuckle_FL.002",
+        "DT4_Upright_BearingCarrier_FL",
+        "DT4_Upright_LowerCasting_FL",
+        "DT4_Upright_SteeringEar_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_FL.002",
+        "DT4_Upright_BearingCarrier_FL",
+        "DT4_Upright_LowerCasting_FL",
+        "DT4_Upright_SteeringEar_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_FR.001",
+        "DTG_SteeringKnuckle_FR.002",
+        "DT4_Upright_BearingCarrier_FR",
+        "DT4_Upright_LowerCasting_FR",
+        "DT4_Upright_SteeringEar_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_FR.002",
+        "DT4_Upright_BearingCarrier_FR",
+        "DT4_Upright_LowerCasting_FR",
+        "DT4_Upright_SteeringEar_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_RL.001",
+        "DTG_SteeringKnuckle_RL.002",
+        "DT4_Upright_BearingCarrier_RL",
+        "DT4_Upright_LowerCasting_RL",
+        "DT4_Upright_SteeringEar_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_RL.002",
+        "DT4_Upright_BearingCarrier_RL",
+        "DT4_Upright_LowerCasting_RL",
+        "DT4_Upright_SteeringEar_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_RR.001",
+        "DTG_SteeringKnuckle_RR.002",
+        "DT4_Upright_BearingCarrier_RR",
+        "DT4_Upright_LowerCasting_RR",
+        "DT4_Upright_SteeringEar_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_SteeringKnuckle_RR.002",
+        "DT4_Upright_BearingCarrier_RR",
+        "DT4_Upright_LowerCasting_RR",
+        "DT4_Upright_SteeringEar_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_FL.001",
+        "DTG_Strut_Damper_FL.002",
+        "DT6_Strut_DamperBody_FL",
+        "DT6_Strut_ChromePiston_FL",
+        "DT6_Strut_DustBoot_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_FL.002",
+        "DT6_Strut_DamperBody_FL",
+        "DT6_Strut_ChromePiston_FL",
+        "DT6_Strut_DustBoot_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_FR.001",
+        "DTG_Strut_Damper_FR.002",
+        "DT6_Strut_DamperBody_FR",
+        "DT6_Strut_ChromePiston_FR",
+        "DT6_Strut_DustBoot_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_FR.002",
+        "DT6_Strut_DamperBody_FR",
+        "DT6_Strut_ChromePiston_FR",
+        "DT6_Strut_DustBoot_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_RL.001",
+        "DTG_Strut_Damper_RL.002",
+        "DT6_Strut_DamperBody_RL",
+        "DT6_Strut_ChromePiston_RL",
+        "DT6_Strut_DustBoot_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_RL.002",
+        "DT6_Strut_DamperBody_RL",
+        "DT6_Strut_ChromePiston_RL",
+        "DT6_Strut_DustBoot_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_RR.001",
+        "DTG_Strut_Damper_RR.002",
+        "DT6_Strut_DamperBody_RR",
+        "DT6_Strut_ChromePiston_RR",
+        "DT6_Strut_DustBoot_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Damper_RR.002",
+        "DT6_Strut_DamperBody_RR",
+        "DT6_Strut_ChromePiston_RR",
+        "DT6_Strut_DustBoot_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_FL.001",
+        "DTG_Strut_Piston_FL.002",
+        "DT6_Strut_ChromePiston_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_FL.002",
+        "DT6_Strut_ChromePiston_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_FR.001",
+        "DTG_Strut_Piston_FR.002",
+        "DT6_Strut_ChromePiston_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_FR.002",
+        "DT6_Strut_ChromePiston_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_RL.001",
+        "DTG_Strut_Piston_RL.002",
+        "DT6_Strut_ChromePiston_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_RL.002",
+        "DT6_Strut_ChromePiston_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_RR.001",
+        "DTG_Strut_Piston_RR.002",
+        "DT6_Strut_ChromePiston_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_Piston_RR.002",
+        "DT6_Strut_ChromePiston_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_FL.001",
+        "DTG_Strut_TopMount_FL.002",
+        "DT6_Strut_TowerRubberBearing_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_FL.002",
+        "DT6_Strut_TowerRubberBearing_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_FR.001",
+        "DTG_Strut_TopMount_FR.002",
+        "DT6_Strut_TowerRubberBearing_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_FR.002",
+        "DT6_Strut_TowerRubberBearing_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_RL.001",
+        "DTG_Strut_TopMount_RL.002",
+        "DT6_Strut_TowerRubberBearing_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_RL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_RL.002",
+        "DT6_Strut_TowerRubberBearing_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_RR.001",
+        "DTG_Strut_TopMount_RR.002",
+        "DT6_Strut_TowerRubberBearing_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_RR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Strut_TopMount_RR.002",
+        "DT6_Strut_TowerRubberBearing_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRodEnd_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_TieRodEnd_FL.001",
+        "DTG_TieRodEnd_FL.002",
+        "DT4_TieRodEnd_Ball_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRodEnd_FL.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_TieRodEnd_FL.002",
+        "DT4_TieRodEnd_Ball_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRodEnd_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_TieRodEnd_FR.001",
+        "DTG_TieRodEnd_FR.002",
+        "DT4_TieRodEnd_Ball_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRodEnd_FR.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_TieRodEnd_FR.002",
+        "DT4_TieRodEnd_Ball_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRod_FL": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_TieRod_FL.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRod_FL.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_TieRod_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRod_FR": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_TieRod_FR.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRod_FR.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_TieRod_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_Downpipe": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Turbo_Downpipe.001",
+        "DTG_Turbo_Downpipe.002",
+        "DT5_K27_Exhaust_Downpipe_Flange"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_Downpipe.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Turbo_Downpipe.002",
+        "DT5_K27_Exhaust_Downpipe_Flange"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_K27_Compressor": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Turbo_K27_Compressor.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_K27_Compressor.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Turbo_K27_Compressor"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_KKK_K27_Housing": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Turbo_KKK_K27_Housing.001"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_KKK_K27_Housing.001": {
+      "review_status": "DUPLICATE_REFERENCE",
+      "evidence": "V1/V2 같은 논리 부품의 변환된 월드 형상 지문과 위상이 정확히 일치하는 중복 쌍(기준 추적표에서 확인). 두 메시 중 하나만 물리 부품을 대표하며, 이 항목은 추가 질량을 만들지 않는다.",
+      "replacement_targets": [
+        "DTG_Turbo_KKK_K27_Housing"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Valve_Cover_I5": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V1 collection is hidden and its prototype is superseded by the same logical .001 revision in hidden V2; lineage continues to the later placed revision. Hidden source meshes carry no additional mass.",
+      "replacement_targets": [
+        "DTG_Valve_Cover_I5.001",
+        "DTG_Valve_Cover_I5.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Valve_Cover_I5.001": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V2 collection is hidden; this unplaced .001 prototype has a same-logical-part .002 generation and, where confirmed, a later placed successor. It is a reference only, not an additional physical part.",
+      "replacement_targets": [
+        "DTG_Valve_Cover_I5.002"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Lower_BallJoint_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Lower_BallJoint_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Lower_BallJoint_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_BallJoint_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Lower_BallJoint_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_HalfShaft_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_HalfShaft_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_HalfShaft_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Axle_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_HalfShaft_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Charge_Pipe_TurboToIC": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DTG_Charge_Pipe_TurboToIC",
+        "DTG_Charge_Pipe_ICToIntake"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_1.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_2.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_3.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_4.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Exhaust_Header_5.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_Exhaust_FiveIntoOne_Collector"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_RearLeg_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_RearLeg_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_RearLeg_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Aft_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_RearLeg_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_Bridge_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_Bridge_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_Bridge_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Bridge_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_Bridge_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_FrontLeg_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_FrontLeg_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_FrontLeg_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Lower_ControlArm_Fwd_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Wishbone_FrontLeg_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Rear_ToeLink_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_ToeControlLink_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Rear_ToeLink_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_ToeControlLink_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Upright_BearingCarrier_FL",
+        "DT4_Upright_LowerCasting_FL",
+        "DT4_Upright_SteeringEar_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Upright_BearingCarrier_FR",
+        "DT4_Upright_LowerCasting_FR",
+        "DT4_Upright_SteeringEar_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Upright_BearingCarrier_RL",
+        "DT4_Upright_LowerCasting_RL",
+        "DT4_Upright_SteeringEar_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_SteeringKnuckle_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Upright_BearingCarrier_RR",
+        "DT4_Upright_LowerCasting_RR",
+        "DT4_Upright_SteeringEar_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_FL",
+        "DT6_Strut_ChromePiston_FL",
+        "DT6_Strut_DustBoot_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_FR",
+        "DT6_Strut_ChromePiston_FR",
+        "DT6_Strut_DustBoot_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_RL",
+        "DT6_Strut_ChromePiston_RL",
+        "DT6_Strut_DustBoot_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Damper_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_RR",
+        "DT6_Strut_ChromePiston_RR",
+        "DT6_Strut_DustBoot_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_Piston_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_RL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Strut_TopMount_RR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRodEnd_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_TieRodEnd_Ball_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRodEnd_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_TieRodEnd_Ball_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRod_FL.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_TieRod_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_TieRod_FR.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_TieRod_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_Downpipe.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_K27_Exhaust_Downpipe_Flange"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_K27_Compressor.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_K27_Compressor_TrueVolute",
+        "DT5_K27_Compressor_WheelBackplate",
+        "DT5_K27_Compressor_TangentialDischarge"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Turbo_KKK_K27_Housing.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT5_K27_Compressor_TrueVolute",
+        "DT5_K27_Turbine_TrueVolute",
+        "DT5_K27_Compressor_WheelBackplate",
+        "DT5_K27_Turbine_WheelBackplate"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_OuterTube_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_OuterTube_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_OuterTube_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_OuterTube_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_PistonRod_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_PistonRod_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_PistonRod_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_PistonRod_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_TopMount_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_FL",
+        "DT6_Strut_TowerWasher_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_TopMount_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_FR",
+        "DT6_Strut_TowerWasher_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_TopMount_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_RL",
+        "DT6_Strut_TowerWasher_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Strut_TopMount_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_RR",
+        "DT6_Strut_TowerWasher_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_Lower_PinchBolt_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_LowerBolt_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_Lower_PinchBolt_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_LowerBolt_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_Lower_PinchBolt_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_LowerBolt_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_Lower_PinchBolt_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_LowerBolt_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_OuterTube_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_OuterTube_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_OuterTube_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_OuterTube_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_DamperBody_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_PistonRod_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_PistonRod_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_PistonRod_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_PistonRod_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_ChromePiston_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_UpperBearingMount_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_FL",
+        "DT6_Strut_TowerWasher_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_UpperBearingMount_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_FR",
+        "DT6_Strut_TowerWasher_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_UpperBearingMount_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_RL",
+        "DT6_Strut_TowerWasher_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Strut_UpperBearingMount_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Strut_TowerRubberBearing_RR",
+        "DT6_Strut_TowerWasher_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ToStrut_Adaptor_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FL_A",
+        "DT6_Clevis_Ear_FL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ToStrut_Adaptor_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FR_A",
+        "DT6_Clevis_Ear_FR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ToStrut_Adaptor_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RL_A",
+        "DT6_Clevis_Ear_RL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ToStrut_Adaptor_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RR_A",
+        "DT6_Clevis_Ear_RR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_ToeControlLink_RL": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "SUSPENSION_LINK_RL",
+      "mass_owner": "SUSPENSION_LINK_RL",
+      "motion_group": "REAR_TOE_LINK_KINEMATIC",
+      "function": "rear toe-control link between upright and suspension pickup; distinct moving link",
+      "evidence": "Name identifies toe-control link; parent path places it under rear upright; corner suffix and world placement agree. Assign to rear suspension link group.",
+      "material": "steel link with elastomer bushings proxy",
+      "density_reference_kg_m3": 7850
+    },
+    "DT4_ToeControlLink_RR": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "SUSPENSION_LINK_RR",
+      "mass_owner": "SUSPENSION_LINK_RR",
+      "motion_group": "REAR_TOE_LINK_KINEMATIC",
+      "function": "rear toe-control link between upright and suspension pickup; distinct moving link",
+      "evidence": "Name identifies toe-control link; parent path places it under rear upright; corner suffix and world placement agree. Assign to rear suspension link group.",
+      "material": "steel link with elastomer bushings proxy",
+      "density_reference_kg_m3": 7850
+    },
+    "DTG_Rear_FanHub_L": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "COOLING_LINES",
+      "mass_owner": "CHASSIS",
+      "motion_group": "REAR_FAN_ROTOR",
+      "function": "rear cooling fan hub/rotor; rotates about fan axis",
+      "evidence": "Name and parent DTG_RearCooling identify rear cooling fan hub. Keep as a rotating component, distinct left/right; exact rotor-bearing boundary remains a setup detail.",
+      "material": "steel/aluminum hub proxy; alloy unknown",
+      "density_reference_kg_m3": 5000
+    },
+    "DTG_Rear_FanHub_R": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "COOLING_LINES",
+      "mass_owner": "CHASSIS",
+      "motion_group": "REAR_FAN_ROTOR",
+      "function": "rear cooling fan hub/rotor; rotates about fan axis",
+      "evidence": "Name and parent DTG_RearCooling identify rear cooling fan hub. Keep as a rotating component, distinct left/right; exact rotor-bearing boundary remains a setup detail.",
+      "material": "steel/aluminum hub proxy; alloy unknown",
+      "density_reference_kg_m3": 5000
+    },
+    "Floor": {
+      "review_status": "MASS_PROXY_ONLY",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_TO_CHASSIS",
+      "function": "Flat simplified floor mesh used only as a locator for underbody protection and reinforcement mass proxies; not a solid steel floor.",
+      "evidence": "Source model explicitly describes a simplified flat floor. FIA B-264 does not specify E2 skid-plate material/thickness. Engine, gearbox and tank guards below are estimated scenarios, not confirmed factory parts. Monocoque_Chassis structural floor remains in the base chassis estimate; no duplicate floor-sheet mass is added.",
+      "review_reason_code": "floor_vs_monocoque_mass_coverage_unresolved",
+      "material": "scenario mix: carbon/Kevlar epoxy guard, 5083 aluminum tunnel panel, steel support strips",
+      "density_reference_kg_m3": [
+        1400,
+        7850
+      ],
+      "mass_contribution": "PROXY_COMPONENTS_ONLY_NO_SOLID_MESH_INTEGRATION"
+    },
+    "HandBrake": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "INTERIOR_SAFETY",
+      "mass_owner": "CHASSIS",
+      "motion_group": "HAND_BRAKE_LEVER_PIVOT",
+      "function": "handbrake lever assembly; pivot motion",
+      "evidence": "Name and cabin-center location identify a mechanical handbrake lever. Include its physical mass once in the interior allowance; pivot location and internal cable mass are not represented.",
+      "material": "steel lever and polymer grip proxy",
+      "density_reference_kg_m3": 5000
+    },
+    "MudFlap_FL": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_OR_FLEXIBLE_MUDFLAP",
+      "function": "corner mud flap attached to body",
+      "evidence": "Name, corner suffix and placement adjacent to matching wheel identify a separate mud flap. Include once in chassis/body trim budget.",
+      "material": "rubber/elastomer proxy",
+      "density_reference_kg_m3": 1200
+    },
+    "MudFlap_FR": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_OR_FLEXIBLE_MUDFLAP",
+      "function": "corner mud flap attached to body",
+      "evidence": "Name, corner suffix and placement adjacent to matching wheel identify a separate mud flap. Include once in chassis/body trim budget.",
+      "material": "rubber/elastomer proxy",
+      "density_reference_kg_m3": 1200
+    },
+    "MudFlap_RL": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_OR_FLEXIBLE_MUDFLAP",
+      "function": "corner mud flap attached to body",
+      "evidence": "Name, corner suffix and placement adjacent to matching wheel identify a separate mud flap. Include once in chassis/body trim budget.",
+      "material": "rubber/elastomer proxy",
+      "density_reference_kg_m3": 1200
+    },
+    "MudFlap_RR": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_OR_FLEXIBLE_MUDFLAP",
+      "function": "corner mud flap attached to body",
+      "evidence": "Name, corner suffix and placement adjacent to matching wheel identify a separate mud flap. Include once in chassis/body trim budget.",
+      "material": "rubber/elastomer proxy",
+      "density_reference_kg_m3": 1200
+    },
+    "Plastic_Sealant": {
+      "review_status": "MASS_PROXY_ONLY",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_TO_CHASSIS",
+      "function": "Non-structural automotive seam-sealer bead proxy; not structural adhesive and not a solid overlay.",
+      "evidence": "Model name and body seam context suggest sealant. Mass is estimated from 8–20 m bead length × 8–15 mm² effective section × 1260–1410 kg/m³. Soudal automotive-body PU sealer TDS gives 1.26 g/ml; upper bound allows product variation. No structural-bond credit.",
+      "review_reason_code": "sealant_coverage_and_thickness_unresolved",
+      "material": "automotive polyurethane seam sealer",
+      "density_reference_kg_m3": [
+        1260,
+        1410
+      ],
+      "mass_contribution": "PROXY_COMPONENT_ONLY_NO_SOLID_MESH_INTEGRATION"
+    },
+    "Wiper_L": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "WIPER_PIVOT_LINKED_PAIR",
+      "function": "windshield wiper arm/blade",
+      "evidence": "Name, FixedDetails parent and windshield placement identify a physical wiper arm/blade. Both are retained; linked motor motion does not create duplicate mass.",
+      "material": "steel arm with rubber blade proxy",
+      "density_reference_kg_m3": 5000
+    },
+    "Wiper_R": {
+      "review_status": "CURRENT_PHYSICAL",
+      "assembly_id": "CHASSIS",
+      "mass_owner": "CHASSIS",
+      "motion_group": "WIPER_PIVOT_LINKED_PAIR",
+      "function": "windshield wiper arm/blade",
+      "evidence": "Name, FixedDetails parent and windshield placement identify a physical wiper arm/blade. Both are retained; linked motor motion does not create duplicate mass.",
+      "material": "steel arm with rubber blade proxy",
+      "density_reference_kg_m3": 5000
+    },
+    "WireMesh": {
+      "review_status": "MASS_PROXY_ONLY",
+      "assembly_id": "COOLING_LINES",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_TO_CHASSIS",
+      "function": "Rear cooling grille/screen proxy; mesh wire mass is estimated by metal open-area geometry, not filled sheet area.",
+      "evidence": "Inventory plan area ≈0.137 m². Wire diameter 0.4–0.8 mm and pitch 3–6 mm are assumptions; Haver woven-wire formula G=12.7*d²/p kg/m² gives about 0.34–2.71 kg/m², then add 0.10–0.25 kg frame allowance.",
+      "review_reason_code": "rear_wiremesh_function_and_coverage_unresolved",
+      "material": "steel woven wire with light frame",
+      "density_reference_kg_m3": 7850,
+      "mass_contribution": "PROXY_COMPONENT_ONLY_NO_SOLID_MESH_INTEGRATION"
+    },
+    "DTG_CV_Boot_FL_Inboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Inboard_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FL_Outboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Outboard_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FR_Inboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Inboard_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_FR_Outboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Outboard_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RL_Inboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Inboard_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RL_Outboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Outboard_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RR_Inboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Inboard_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_CV_Boot_RR_Outboard.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_CV_Boot_Outboard_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Rear_Intake_Duct_Shroud": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "V3 dt_v4_superseded flag is corroborated by named, placed later-generation geometry; old representation is reference-only and its physical mass remains represented by successor assembly.",
+      "replacement_targets": [
+        "DT4_Rear_Intake_Duct_Shroud_Slanted"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_StrutClevis_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FL_A",
+        "DT6_Clevis_Ear_FL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_StrutClevis_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FR_A",
+        "DT6_Clevis_Ear_FR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_StrutClevis_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RL_A",
+        "DT6_Clevis_Ear_RL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_StrutClevis_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RR_A",
+        "DT6_Clevis_Ear_RR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Turbo_Bearing_Center": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT5_K27_Bearing_Cartridge"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Turbo_Compressor_Inlet": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT5_K27_Compressor_Cold_Air_Inlet"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Turbo_Compressor_Scroll": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT5_K27_Compressor_TrueVolute"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Turbo_Exhaust_Entry_Flange": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT5_K27_Exhaust_Entry_Flange"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Turbo_Turbine_Outlet_Flange": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT5_K27_Turbine_Exhaust_Outlet"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Turbo_Turbine_Scroll": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT5_K27_Turbine_TrueVolute"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_CastingSpine_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Upright_TaperedUpperWeb_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_CastingSpine_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Upright_TaperedUpperWeb_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_CastingSpine_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Upright_TaperedUpperWeb_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT4_Upright_CastingSpine_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Upright_TaperedUpperWeb_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_LowerSeat_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_LowerSeat_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_LowerSeat_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_LowerSeat_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_LowerSeat_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_LowerSeat_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_LowerSeat_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_LowerSeat_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_UpperSeat_FL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_UpperSeat_FL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_UpperSeat_FR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_UpperSeat_FR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_UpperSeat_RL": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_UpperSeat_RL"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Spring_UpperSeat_RR": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Spring_UpperSeat_RR"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_FL_A": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FL_A",
+        "DT6_Clevis_Ear_FL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_FL_B": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FL_A",
+        "DT6_Clevis_Ear_FL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_FR_A": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FR_A",
+        "DT6_Clevis_Ear_FR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_FR_B": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_FR_A",
+        "DT6_Clevis_Ear_FR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_RL_A": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RL_A",
+        "DT6_Clevis_Ear_RL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_RL_B": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RL_A",
+        "DT6_Clevis_Ear_RL_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_RR_A": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RR_A",
+        "DT6_Clevis_Ear_RR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DT5_Upright_ClevisEar_RR_B": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V4/V5 strut representation is replaced by visible V6 same-corner part(s); verify via name, corner and placed envelope. Physical strut mass is retained in V6 assembly.",
+      "replacement_targets": [
+        "DT6_Clevis_Ear_RR_A",
+        "DT6_Clevis_Ear_RR_B"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Fuel_Rail.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V3 representation is replaced by visible V5 split assembly geometry; all physical mass remains in the V5 assembly and is counted once.",
+      "replacement_targets": [
+        "DT5_Fuel_Rail_I5"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Intake_Manifold.002": {
+      "review_status": "SUPERSEDED_GEOMETRY",
+      "evidence": "Hidden V3 representation is replaced by visible V5 split assembly geometry; all physical mass remains in the V5 assembly and is counted once.",
+      "replacement_targets": [
+        "DT5_Intake_Plenum_5Cylinder",
+        "DT5_Intake_Plenum_EndCap_Front",
+        "DT5_Intake_Plenum_EndCap_Rear"
+      ],
+      "mass_contribution": "REFERENCE_ONLY_NO_ADDED_MASS",
+      "mass_model": "REFERENCE_LINK_ONLY"
+    },
+    "DTG_Charge_Pipe_ICToIntake": {
+      "review_status": "MASS_PROXY_ONLY",
+      "assembly_id": "INTAKE_FUEL",
+      "mass_owner": "CHASSIS",
+      "motion_group": "FIXED_TO_ENGINE_PACKAGE",
+      "function": "Intercooler outlet-to-intake charge pipe; hidden/superseded visual form is not treated as absent physical hardware.",
+      "material": "thin-wall aluminum tube with couplers/clamps",
+      "density_reference_kg_m3": [
+        2660,
+        2800
+      ],
+      "mass_contribution": "NON_ADDITIVE_REFERENCE_WITH_INTAKE_PACKAGE",
+      "evidence": "A hollow-wall proxy is used (OD 50–60 mm, length 0.30 m, wall 1.5–2.0 mm), plus couplers/flanges; the inventory closed-mesh volume is not solid-integrated. FIA B-264 extension documents a front intercooler installation but does not weigh the connecting pipe."
+    },
+    "DT6_Spring_LowerSeat_FL": {
+      "assembly_id": "STRUT_FL",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_FL",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    },
+    "DT6_Spring_UpperSeat_FL": {
+      "assembly_id": "STRUT_FL",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_FL",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    },
+    "DT6_Spring_LowerSeat_FR": {
+      "assembly_id": "STRUT_FR",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_FR",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    },
+    "DT6_Spring_UpperSeat_FR": {
+      "assembly_id": "STRUT_FR",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_FR",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    },
+    "DT6_Spring_LowerSeat_RL": {
+      "assembly_id": "STRUT_RL",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_RL",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    },
+    "DT6_Spring_UpperSeat_RL": {
+      "assembly_id": "STRUT_RL",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_RL",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    },
+    "DT6_Spring_LowerSeat_RR": {
+      "assembly_id": "STRUT_RR",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_RR",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    },
+    "DT6_Spring_UpperSeat_RR": {
+      "assembly_id": "STRUT_RR",
+      "mass_owner": "CHASSIS",
+      "motion_group": "SUSPENSION_STRUT_RR",
+      "review_status": "CURRENT_PHYSICAL",
+      "function": "spring seat/retainer part of the corresponding strut and its moving suspension corner",
+      "mass_contribution": "COUNT_ONCE_WITH_STRUT_CORNER_BUDGET",
+      "mass_model": "INCLUDED_IN_STRUT_GROUP_BUDGET_NO_SEPARATE_MASS",
+      "evidence": "Object name identifies the spring seat and FL/FR/RL/RR corner; reassigned from cabin/interior to that corner strut budget."
+    }
+  }
+}

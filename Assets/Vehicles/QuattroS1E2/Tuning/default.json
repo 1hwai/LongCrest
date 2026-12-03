@@ -1,0 +1,27 @@
+{
+  "schema": "drivetest.vehicle_setup.v1",
+  "description": "S1 E2 first-drive setup mapped from the user-provided EA WRC setup. Anti-roll values are treated as wheel-equivalent stiffness pending calibration.",
+  "values": {
+    "brake_torque_nm": 800
+  },
+  "ranges": {
+    "brake_torque_nm_min": 500,
+    "brake_torque_nm_max": 6000,
+    "front_axle_torque_share_min": 0.35,
+    "front_axle_torque_share_max": 0.65,
+    "final_drive_ratio_min": 3.0,
+    "final_drive_ratio_max": 5.5,
+    "front_spring_rate_n_m_min": 60000,
+    "front_spring_rate_n_m_max": 180000,
+    "rear_spring_rate_n_m_min": 50000,
+    "rear_spring_rate_n_m_max": 160000,
+    "front_compression_damping_n_s_m_min": 500,
+    "front_compression_damping_n_s_m_max": 8000,
+    "front_rebound_damping_n_s_m_min": 500,
+    "front_rebound_damping_n_s_m_max": 10000,
+    "rear_compression_damping_n_s_m_min": 500,
+    "rear_compression_damping_n_s_m_max": 8000,
+    "rear_rebound_damping_n_s_m_min": 500,
+    "rear_rebound_damping_n_s_m_max": 10000
+  }
+}

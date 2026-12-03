@@ -1,0 +1,42 @@
+{
+  "schema": "drivetest.mass_properties.v1",
+  "units": {
+    "length": "m",
+    "mass": "kg",
+    "inertia": "kg*m^2"
+  },
+  "axes": {
+    "vehicle_x": "left",
+    "vehicle_y": "up",
+    "vehicle_z": "forward"
+  },
+  "fixed_mass_kg": 1074.965,
+  "center_of_mass_m": [
+    -0.01434583379492017,
+    0.6199401078233578,
+    -0.046784450413028957
+  ],
+  "inertia_at_com_kg_m2": [
+    [
+      1431.8443436094963,
+      0.2069685806369994,
+      21.361260548292066
+    ],
+    [
+      0.2069685806369994,
+      1509.0260497134707,
+      127.01569380648695
+    ],
+    [
+      21.361260548292066,
+      127.01569380648695,
+      308.08548209664934
+    ]
+  ],
+  "source": "Approved S1 E2 FULL_CREW_75PCT_FUEL bake with WHEEL_SPIN groups excluded; all other fixed/lumped groups included once.",
+  "source_blend_sha256": "d96affd6b9f4b2915857bcd606a1989f2b00a3e727ee003be5bf7a8b8ec27fa6",
+  "approved_preset_sha256": "4f2ffde032e6e8811716c408d4aebf2285f14822a9f092fb7cfa360f973c0b35",
+  "scenario": "FULL_CREW_75PCT_FUEL",
+  "mass_policy": "fixed aggregate excludes four WHEEL_SPIN assemblies; they are restored once by moving_parts.json.",
+  "estimate": "Component masses include approved engineering estimates; this file preserves the approved bake aggregate."
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "drivetest.interior_interaction.v1",
+  "coordinates": "+X left, +Y up, +Z forward; vehicle design-local meters (same origin as authored GLB; CoM offset applied at runtime)",
+  "note": "Hand-tuned placeholder. Replace values with Blender cabin/doorframe and seat volume bake.",
+  "half_width_m": 0.78,
+  "min_z_m": -0.76,
+  "max_z_m": -0.1,
+  "door_x_m": 0.78,
+  "outer_door_x_m": 1.12,
+  "door_min_z_m": -0.75,
+  "door_max_z_m": -0.1,
+  "roof_y_m": 1.36,
+  "eye_to_crown_m": 0.13,
+  "headroom_m": 0.03,
+  "preferred_eye_y_m": 1.2,
+  "driver_x_m": 0.32,
+  "codriver_x_m": -0.32,
+  "seat_z_m": -0.43,
+  "seat_half_width_m": 0.23,
+  "seat_half_length_m": 0.33
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "drivetest.vehicle_suspension.v1",
+  "source": "MacPherson geometry is model-derived/estimated. EA WRC setup mapped: 123 N/mm front and 95 N/mm rear converted to N/m; ride-height offsets are relative +10 mm; anti-roll settings are treated as wheel-equivalent N/m, not measured torsional bar rates.",
+  "layout": "MacPherson",
+  "front_spring_rate_n_m": 123000,
+  "rear_spring_rate_n_m": 95000,
+  "front_ride_height_offset_m": 0.01,
+  "rear_ride_height_offset_m": 0.01,
+  "front_anti_roll_bar_stiffness_n_m": 20950,
+  "rear_anti_roll_bar_stiffness_n_m": 25140,
+  "front_compression_damping_n_s_m": 3000,
+  "front_rebound_damping_n_s_m": 3600,
+  "rear_compression_damping_n_s_m": 3000,
+  "rear_rebound_damping_n_s_m": 3600,
+  "rest_length_m": 0.46,
+  "bump_travel_m": 0.15,
+  "rebound_travel_m": 0.32
+}

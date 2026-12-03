@@ -1,0 +1,73 @@
+{
+  "schema": "drivetest.vehicle_physics_validation.v1",
+  "vehicle_id": "audi_quattro_s1e2",
+  "source_blend_sha256": "d96affd6b9f4b2915857bcd606a1989f2b00a3e727ee003be5bf7a8b8ec27fa6",
+  "approved_preset_sha256": "4f2ffde032e6e8811716c408d4aebf2285f14822a9f092fb7cfa360f973c0b35",
+  "validation_status": "PASS",
+  "checks": [
+    {
+      "check": "source hash matches approved preset",
+      "passed": true
+    },
+    {
+      "check": "preset content hash matches approval",
+      "passed": true
+    },
+    {
+      "check": "vehicle coordinate frame preserved",
+      "passed": true
+    },
+    {
+      "check": "all mass groups have positive mass and SPD inertia",
+      "passed": true
+    },
+    {
+      "check": "all scenario total tensors are symmetric positive definite",
+      "passed": true
+    },
+    {
+      "check": "full mass equals component sum",
+      "passed": true
+    },
+    {
+      "check": "full mass equals independent body-group sum",
+      "passed": true
+    },
+    {
+      "check": "fuel is 90 L only and separate from tank hardware",
+      "passed": true
+    },
+    {
+      "check": "driver and co-driver each exactly 60 kg",
+      "passed": true
+    },
+    {
+      "check": "zero-mass Floor locator excluded from physical sum",
+      "passed": true
+    },
+    {
+      "check": "source mesh ownership has no duplicates",
+      "passed": true
+    },
+    {
+      "check": "scenario deltas equal approved crew/fuel add-ons",
+      "passed": true
+    }
+  ],
+  "source_mesh_count": 558,
+  "integrated_source_mesh_count": 247,
+  "component_count": 105,
+  "mass_group_count": 36,
+  "component_ownership_duplicate_count": 0,
+  "primary_budget_sum_kg": {
+    "low": 796.08,
+    "nominal": 991.265,
+    "high": 1186.45
+  },
+  "full_vehicle_sum_kg": {
+    "low": 973.68,
+    "nominal": 1176.965,
+    "high": 1376.65
+  },
+  "note": "PASS covers computational, hash, bookkeeping and tensor validity. It does not assert that low-confidence engineering mass estimates equal a weighed real car."
+}

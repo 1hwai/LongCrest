@@ -1,0 +1,7 @@
+{
+  "schema": "drivetest.vehicle_transmission.v1",
+  "source": "close-ratio five-speed first-drive estimate; exact competition gearset is not verified",
+  "forward_ratios": [3.60, 2.30, 1.65, 1.28, 1.00],
+  "reverse_ratio": 3.20,
+  "final_drive_ratio": 4.11
+}
