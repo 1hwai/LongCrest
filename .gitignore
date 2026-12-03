@@ -1,3 +1,6 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Restore the vehicle model from the external asset archive.
+/Assets/Vehicles/QuattroS1E2/Render/vehicle.glb
