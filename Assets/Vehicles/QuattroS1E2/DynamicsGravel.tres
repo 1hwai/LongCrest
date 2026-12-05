@@ -1,18 +1,26 @@
-[gd_resource type="Resource" script_class="VehicleSetup" format=3]
+[gd_resource type="Resource" script_class="VehicleSetup" format=3 uid="uid://b2rr4g3ltm0v5"]
 
-[ext_resource type="Script" path="res://Scripts/Vehicles/Dynamics/VehicleSetup.gd" id="1"]
+[ext_resource type="Script" uid="uid://blk0gprabaujh" path="res://Scripts/Vehicles/Dynamics/VehicleSetup.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
 mass = 1176.965
-center_of_mass = Vector3(0.01310258, 0.59338113, 0.04898771)
-inertia = Vector3(1567.08135, 1691.30903, 376.848138)
+center_of_mass = Vector3(0.01310258, 0.5933811, 0.04898771)
+inertia = Vector3(1567.0813, 1691.3091, 376.84814)
+sprung_mass = 1015.63167
+sprung_center_of_mass = Vector3(0.01518394, 0.6326906, 0.04432746)
+sprung_inertia = Vector3(1564.7076, 1691.3397, 378.6719)
+unsprung_masses = PackedFloat32Array(40.333332, 40.333332, 40.333332, 40.333332)
+unsprung_com_offsets = PackedVector3Array(0.07667662, 0.0327519, 0.01462087, -0.0766766, 0.03275192, 0.01463286, 0.07410524, 0.03208372, -0.0023822, -0.07410557, 0.03208698, -0.00237128)
 mounts = PackedVector3Array(-0.7675, 0.698, -1.0224, 0.7675, 0.698, -1.0224, -0.7675, 0.682, 1.1668, 0.7675, 0.682, 1.1668)
 radius = 0.3134723
-wheel_inertia = PackedFloat32Array(1.05448773, 1.05448770, 1.05448780, 1.05448788)
-spring = Vector2(39000, 34000)
-compression = Vector2(3800, 3400)
-relaxation = Vector2(4300, 3950)
+wheel_inertia = PackedFloat32Array(1.0544877, 1.0544877, 1.0544878, 1.0544878)
 bump = 0.18
 rebound = 0.27
-torque_curve = PackedVector2Array(0, 0, 57.59587, 180, 99.48377, 385, 314.15927, 480, 575.95865, 590, 733.03829, 525, 837.75804, 410)
+spring = Vector2(39000, 34000)
+anti_roll_bar = Vector2(20950, 25140)
+compression = Vector2(3800, 3400)
+relaxation = Vector2(4300, 3950)
+torque_curve = PackedVector2Array(0, 0, 57.59587, 180, 99.48377, 385, 314.15927, 480, 575.9587, 590, 733.03827, 525, 837.75806, 410)
+gears = null
+front_share = 0.4

@@ -4,11 +4,16 @@ extends DynamicsBody
 signal driver_changed(occupied: bool)
 
 const STOP_SPEED := 0.35
+const WheelhouseView = preload("res://Scripts/Vehicles/WheelhouseView.gd")
+const SuspensionVisual = preload("res://Scripts/Vehicles/S1E2SuspensionVisual.gd")
 
 
 @export var sound_reference_rpm := 5000.0
 @export var wheel_spin_names: PackedStringArray
+@export var wheel_upright_names: PackedStringArray
 @export var wheel_caliper_names: PackedStringArray
+@export var s1e2_suspension_visuals := false
+@export var reduced_suspension := true
 
 @onready var model: Node3D = $VisualRig
 @onready var cockpit_camera: Camera3D = $CockpitCamera
@@ -18,14 +23,17 @@ const STOP_SPEED := 0.35
 @onready var gauges: Label = $DrivingHUD/Gauges
 @onready var recovery_transform := global_transform
 
+var wheelhouse: WheelhouseView
+var feedback := preload("res://Scripts/Vehicles/WheelFeedback.gd").new()
 var driver: LongCrestPlayer
 var chase_view := false
 var exit_requested := false
 var recovery_requested := false
 var spins: Array[Node3D] = []
-var calipers: Array[Node3D] = []
+var uprights: Array[Node3D] = []
+var upright_offsets: Array[Transform3D] = []
 var spin_bases: Array[Basis] = []
-var caliper_offsets: Array[Transform3D] = []
+var suspension_visuals: Array[SuspensionVisual] = []
 
 
 func _ready() -> void:
@@ -34,16 +42,31 @@ func _ready() -> void:
 	chase_arm.process_mode = Node.PROCESS_MODE_DISABLED
 	for i in wheels.size():
 		var spin := _find_visual(wheel_spin_names, i)
-		var caliper := _find_visual(wheel_caliper_names, i)
+		var upright := _find_visual(wheel_upright_names, i)
+		if upright == null:
+			upright = _find_visual(wheel_caliper_names, i)
 		spins.append(spin)
-		calipers.append(caliper)
+		uprights.append(upright)
 		spin_bases.append(global_basis.inverse() * spin.global_basis if spin != null else Basis.IDENTITY)
 		var offset := Transform3D.IDENTITY
-		if caliper != null:
-			offset = global_transform.affine_inverse() * caliper.global_transform
+		if upright != null:
+			offset = global_transform.affine_inverse() * upright.global_transform
 			var hub := to_local(spin.global_position) if spin != null else setup.mounts[i] + Vector3.DOWN * setup.rest
 			offset.origin -= hub
-		caliper_offsets.append(offset)
+		upright_offsets.append(offset)
+		if s1e2_suspension_visuals:
+			var rig := SuspensionVisual.new()
+			rig.configure(self, model, upright, ["FL", "FR", "RL", "RR"][i])
+			suspension_visuals.append(rig)
+			if reduced_suspension:
+				var corner := ReducedCorner.new()
+				corner.configure(self, rig, wheels[i], i, to_local(spin.global_position))
+				reduced_corners.append(corner)
+
+	if s1e2_suspension_visuals:
+		wheelhouse = WheelhouseView.new()
+		add_child(wheelhouse)
+		wheelhouse.configure(self)
 
 
 func _find_visual(names: PackedStringArray, index: int) -> Node3D:
@@ -55,6 +78,7 @@ func _find_visual(names: PackedStringArray, index: int) -> Node3D:
 func enter(player: LongCrestPlayer) -> void:
 	if is_instance_valid(driver) or linear_velocity.length() > STOP_SPEED:
 		return
+	feedback.begin()
 	driver = player
 	driver.begin_driving($DriverSeat.global_transform)
 	controls.parked = true
@@ -116,6 +140,7 @@ func _physics_process(_delta: float) -> void:
 		if _try_exit():
 			return
 	controls.read_actions()
+	feedback.update(self, _delta)
 	if controls.throttle > 0.0 and transmission.gear != 0 and not controls.parking:
 		controls.parked = false
 
@@ -123,12 +148,23 @@ func _physics_process(_delta: float) -> void:
 func _process(_delta: float) -> void:
 	for i in wheels.size():
 		var wheel := wheels[i]
-		var steered_pose := Transform3D(global_basis * Basis(Vector3.UP, wheel.angle), to_global(wheel.hub))
+		var hub_pose := Transform3D(Basis(Vector3.UP, wheel.angle), wheel.hub)
+		var upright_pose := hub_pose * upright_offsets[i]
+		if reduced_suspension and not reduced_corners.is_empty():
+			var corner := reduced_corners[i]
+			upright_pose = corner.upright_pose
+			suspension_visuals[i].articulate(upright_pose, corner.arm_pose, null, corner.rack_position)
+		elif s1e2_suspension_visuals:
+			suspension_visuals[i].articulate(upright_pose)
 		var spin_basis := Basis(Vector3.LEFT, wheel.spin) * spin_bases[i]
-		if spins[i] != null:
-			spins[i].global_transform = steered_pose * Transform3D(spin_basis, Vector3.ZERO)
-		if calipers[i] != null:
-			calipers[i].global_transform = steered_pose * caliper_offsets[i]
+		if reduced_suspension and i < reduced_corners.size() and spins[i] != null:
+			var solved := reduced_corners[i]
+			var orientation := solved.upright_pose.basis * solved.rest_basis.inverse()
+			spins[i].global_transform = global_transform * Transform3D(orientation * spin_basis, wheel.hub)
+		elif spins[i] != null:
+			spins[i].global_transform = global_transform * hub_pose * Transform3D(spin_basis, Vector3.ZERO)
+		if uprights[i] != null:
+			uprights[i].global_transform = global_transform * upright_pose
 
 	if is_instance_valid(driver):
 		_update_gauges()
@@ -160,6 +196,7 @@ func _try_exit() -> bool:
 	var facing := global_position - feet
 	facing.y = 0.0
 	driver.end_driving(feet, atan2(-facing.x, -facing.z))
+	feedback.stop()
 	driver = null
 	engine_audio.stop()
 	$DrivingHUD.hide()
@@ -199,3 +236,7 @@ func _update_gauges() -> void:
 	gauges.text = "%3.0f km/h   %4.0f RPM   %s" % [
 		linear_velocity.length() * 3.6, engine.omega * 60.0 / TAU, gear_text
 	]
+
+
+func _exit_tree() -> void:
+	feedback.stop()

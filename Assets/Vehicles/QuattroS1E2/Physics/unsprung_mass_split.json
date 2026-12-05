@@ -1,0 +1,63 @@
+{
+  "schema": "longcrest.unsprung_mass_split.v1",
+  "source_mass_properties": "vehicle_mass_properties.json",
+  "source_mass_properties_sha256": "468e9d486ec30f9dcc4f7e325f3c13f6b392f85d914ec68d98613c9256113b4a",
+  "scenario": "FULL_CREW_75PCT_FUEL",
+  "units": "kg, m",
+  "total_mass_kg": 1176.965,
+  "corner_order": [
+    "FL",
+    "FR",
+    "RL",
+    "RR"
+  ],
+  "corner_model": {
+    "known_unsprung_kg": 33.0,
+    "strut_effective_unsprung_kg": 4.4,
+    "link_effective_unsprung_kg": 2.933333333333333,
+    "total_unsprung_kg": 40.333333333333336,
+    "strut_split": {
+      "source_group": "SUSPENSION_STRUT_* (11 kg/corner)",
+      "damper_spring_kg": 6.82,
+      "damper_spring_unsprung_fraction": 0.5,
+      "top_mount_kg": 2.2,
+      "top_mount_unsprung_fraction": 0.0,
+      "boot_bolts_kg": 1.98,
+      "boot_bolts_unsprung_fraction": 0.5,
+      "basis": "effective-mass estimate for telescoping lower damper body, spring and lower clevis hardware; upper mount stays sprung"
+    },
+    "link_split": {
+      "source_group": "SUSPENSION_LINKS_* (10 kg/corner)",
+      "wishbones_kg": 6.8,
+      "wishbones_unsprung_fraction": 0.3333333333333333,
+      "tie_rod_kg": 2.0,
+      "tie_rod_unsprung_fraction": 0.3333333333333333,
+      "bushings_bolts_kg": 1.2,
+      "bushings_bolts_unsprung_fraction": 0.0,
+      "basis": "one-end-pivot uniform-link kinetic-energy equivalent; inboard bushings and bolts stay sprung"
+    },
+    "unsplit_suspension_group_kg": 8.0,
+    "unsplit_suspension_group_policy": "The 8kg anti-roll bar and end-link mass remains in sprung mass. Its wheel-equivalent stiffness is modeled as a separate left/right force coupling; bar torsional inertia and detailed end-link motion are omitted."
+  },
+  "mass_balance": {
+    "known_unsprung_all_corners_kg": 132.0,
+    "effective_suspension_mass_moved_to_unsprung_kg": 29.333333333333332,
+    "unsprung_all_corners_kg": 161.33333333333334,
+    "sprung_kg": 1015.6316666666667,
+    "sum_kg": 1176.965
+  },
+  "method": "Effective unsprung mass: wheel/hub assembly plus generalized vertical kinetic-energy contributions of suspension components. Component mass budgets are unchanged; only their reduced-model motion assignment changes.",
+  "limitations": [
+    "No S1 E2 corner-scale measurement or component weighing was found; 0.5 strut and 1/3 link fractions are engineering estimates, not factory specifications.",
+    "Wheel-equivalent anti-roll forces are modeled, but bar torsional inertia and detailed end-link motion are omitted.",
+    "The source mass-property bake uses approved component budget midpoints and spatial mesh proxies; many values have low confidence.",
+    "Anti-roll stiffness is mapped from EA WRC setup values in DriveTest, not measured S1 E2 torsion-bar data; bar mass stays in sprung mass and its inertia/coupled link geometry are not modeled."
+  ],
+  "anti_roll_bar": {
+    "source": "suspension.json (copied from DriveTest; SHA-256 verified equal)",
+    "front_wheel_equivalent_stiffness_N_m": 20950,
+    "rear_wheel_equivalent_stiffness_N_m": 25140,
+    "interpretation": "EAWRC-mapped wheel-equivalent rate; not a measured torsional bar rate",
+    "equation": "F_left=-k*(q_left-q_right); F_right=-F_left"
+  }
+}

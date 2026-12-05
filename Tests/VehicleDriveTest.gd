@@ -30,7 +30,10 @@ func run() -> void:
 	var v1 := -body.linear_velocity.z
 	var vr := reverse.linear_velocity.z
 	var drive: float = body.wheels[0].drive_torque
-	var torque_balanced := absf(body.wheels[3].drive_torque - drive) < 0.001
+	var rear_drive: float = body.wheels[2].drive_torque
+	var torque_split_ok := is_equal_approx(drive, body.wheels[1].drive_torque) \
+		and is_equal_approx(rear_drive, body.wheels[3].drive_torque) \
+		and is_equal_approx(drive * 0.6, rear_drive * 0.4)
 	var rpm_before: float = body.engine.omega
 	var roll_started := absf(body.rotation.x) > 0.002
 	body.transmission.gear = 2
@@ -38,6 +41,6 @@ func run() -> void:
 	var rpm_after: float = body.engine.omega
 	await ticks(100)
 	print("E first m/s=",v1," reverse=",vr," second=", -body.linear_velocity.z,
-		" AWD Nm per wheel=",drive," continuous shaft=",rpm_before == rpm_after," pitch=",roll_started)
+		" AWD front/rear Nm per wheel=",drive,"/",rear_drive," continuous shaft=",rpm_before == rpm_after," pitch=",roll_started)
 	quit(0 if v1 > 3.0 and vr > 2.0 and -body.linear_velocity.z > v1 and drive > 0.0
-		and torque_balanced and rpm_before == rpm_after and roll_started else 1)
+		and torque_split_ok and rpm_before == rpm_after and roll_started else 1)

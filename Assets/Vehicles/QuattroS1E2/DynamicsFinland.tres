@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="VehicleSetup" format=3 uid="uid://bynv2g0wpmjpq"]
+
+[ext_resource type="Script" uid="uid://blk0gprabaujh" path="res://Scripts/Vehicles/Dynamics/VehicleSetup.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+mass = 1176.965
+center_of_mass = Vector3(0.01310258, 0.5933811, 0.04898771)
+inertia = Vector3(1567.0813, 1691.3091, 376.84814)
+sprung_mass = 1015.63167
+sprung_center_of_mass = Vector3(0.01518394, 0.6326906, 0.04432746)
+sprung_inertia = Vector3(1564.7076, 1691.3397, 378.6719)
+unsprung_masses = PackedFloat32Array(40.333332, 40.333332, 40.333332, 40.333332)
+unsprung_com_offsets = PackedVector3Array(0.07667662, 0.0327519, 0.01462087, -0.0766766, 0.03275192, 0.01463286, 0.07410524, 0.03208372, -0.0023822, -0.07410557, 0.03208698, -0.00237128)
+mounts = PackedVector3Array(-0.7675, 0.72, -1.0224, 0.7675, 0.72, -1.0224, -0.7675, 0.716, 1.1668, 0.7675, 0.716, 1.1668)
+radius = 0.3134723
+wheel_inertia = PackedFloat32Array(1.0544877, 1.0544877, 1.0544878, 1.0544878)
+bump = 0.18
+rebound = 0.24
+spring = Vector2(81000, 66250)
+anti_roll_bar = Vector2(20950, 25140)
+compression = Vector2(3200, 3000)
+relaxation = Vector2(3650, 3450)
+fast_damping_threshold = Vector2(1.08, 1.08)
+fast_compression = Vector2(1150, 1000)
+fast_relaxation = Vector2(1650, 1500)
+bump_stop_rate = 110000
+torque_curve = PackedVector2Array(0, 0, 57.59587, 180, 99.48377, 385, 314.15927, 480, 575.9587, 590, 733.03827, 525, 837.75806, 410)
+gears = null
+front_share = 0.4

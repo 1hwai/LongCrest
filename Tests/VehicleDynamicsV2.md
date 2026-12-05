@@ -15,7 +15,7 @@ F5로 핀란드 월드를 열거나 `Tests/VehicleProvingGround.tscn`을 열고 
 - 차량 데이터는 `Assets/Vehicles/QuattroS1E2/Dynamics.tres`에 있어. DriveTest의 `vehicle_config.json`, `Physics/{static_mass_properties,moving_parts,suspension,collision,aerodynamics}.json`, `Powertrain/{engine,transmission,differential}.json`, `Tuning/default.json`을 사용했어.
 - 질량 1,176.965kg, V2 축 기준 무게중심 (0.01310, 0.59338, 0.04899)m, 합성 텐서의 대각 관성 (1567.08, 1691.31, 376.85)kg·m²를 적용했어. 휠베이스 2.1892m, 윤거 1.535m, 반경 0.31347m, 휠 관성 약 1.05449kg·m²를 사용해.
 - 서스펜션은 기본 길이 0.46m, 압축 0.15m, 신장 0.32m, 앞·뒤 스프링 123/95kN/m, 압축·리바운드 댐퍼 3.0/3.6kN·s/m야. 앞·뒤 장착 높이 0.75/0.74m는 정적 하중과 허브 위치를 기준으로 추정했어.
-- 기어비는 전진 3.60 / 2.30 / 1.65 / 1.28 / 1.00, 후진 3.20, 최종감속 4.11이야. AWD 센터 50:50과 좌우 오픈 차동은 초기 설정이야. 공통 토크 배분에서 FWD·RWD·AWD를 선택할 수 있어.
+- 기어비는 전진 3.60 / 2.30 / 1.65 / 1.28 / 1.00, 후진 3.20, 최종감속 4.11이야. 아래 V2 측정은 초기 AWD 50:50으로 했어. 현재 기본과 Gravel 세팅은 1986년 E2 운용 기록을 참고해 앞 40%·뒤 60% 고정 배분을 사용해. 좌우 오픈 차동은 유지해. [Graham Robson, Audi Quattro](https://porschecarshistory.com/wp-content/old/biblio4/25/Audi%20Quattro.pdf#page=70) 공통 토크 배분에서 FWD·RWD·AWD를 선택할 수 있어.
 - 새 추정값은 590N·m를 정점으로 한 토크 곡선, 클러치 한계 650N·m와 점성 18N·m·s/rad, 범프 스톱 300kN/m, 시동 토크 115N·m, 엔진 마찰·공회전 게인, 일반 지형 마찰 배율 0.8이야. 기본 마찰 1.1은 원본을 사용했어. 항력 면적 1.25m²와 앞·뒤 다운포스 면적 0.10/0.20m²는 DriveTest의 추정값이야.
 
 ## 단계별 측정

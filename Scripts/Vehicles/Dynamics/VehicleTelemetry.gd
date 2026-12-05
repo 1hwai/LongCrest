@@ -5,7 +5,7 @@ const VEHICLE_COLUMNS := ["time_s", "speed_m_s", "engine_rad_s", "engine_Nm", "g
 	"clutch_Nm", "clutch_slip_rad_s", "long_accel_m_s2", "lat_accel_m_s2",
 	"pitch_rad", "roll_rad", "step_us"]
 const WHEEL_COLUMNS := ["grounded", "omega_rad_s", "compression_m", "compression_speed_m_s",
-	"Fz_N", "Fx_N", "Fy_N", "slip_ratio", "slip_angle_rad", "drive_Nm", "brake_Nm", "grip_usage"]
+	"antiroll_N", "Fz_N", "Fx_N", "Fy_N", "slip_ratio", "slip_angle_rad", "drive_Nm", "brake_Nm", "grip_usage"]
 
 @onready var body: DynamicsBody = get_parent()
 @onready var panel: CanvasLayer = $Overlay
@@ -109,7 +109,7 @@ func _vehicle_row(time: float) -> Array:
 
 func _wheel_row(wheel: DynamicsWheel) -> Array:
 	return [int(wheel.grounded), wheel.omega, wheel.compression, wheel.compression_speed,
-		wheel.load, wheel.fx, wheel.fy, wheel.slip, wheel.slip_angle,
+		wheel.antiroll_force_value, wheel.load, wheel.fx, wheel.fy, wheel.slip, wheel.slip_angle,
 		wheel.drive_torque, wheel.applied_brake_torque, wheel.usage]
 
 
@@ -121,12 +121,12 @@ func _update_hud() -> void:
 		row[5], row[6], row[7], row[8]]
 	text += "Pitch %+.2f°  Roll %+.2f°   Dynamics %.0f µs%s\n" % [
 		rad_to_deg(row[9]), rad_to_deg(row[10]), row[11], "   REC" if recording != null else ""]
-	text += "       rad/s   comp m   m/s     Fz N    Fx N    Fy N    slip   angle°    drive   brake   grip\n"
+	text += "       rad/s   comp m   m/s   ARB N    Fz N    Fx N    Fy N    slip   angle°    drive   brake   grip\n"
 	for i in body.wheels.size():
 		var w := _wheel_row(body.wheels[i])
-		text += "%s %s  %6.1f  %6.3f  %+5.2f  %6.0f  %+6.0f  %+6.0f  %+5.2f  %+6.1f  %+6.0f  %6.0f  %4.0f%%\n" % [
-			WHEEL_NAMES[i], "+" if w[0] else "-", w[1], w[2], w[3], w[4], w[5], w[6],
-			w[7], rad_to_deg(w[8]), w[9], w[10], w[11] * 100.0]
+		text += "%s %s  %6.1f  %6.3f  %+5.2f  %+6.0f  %6.0f  %+6.0f  %+6.0f  %+5.2f  %+6.1f  %+6.0f  %6.0f  %4.0f%%\n" % [
+			WHEEL_NAMES[i], "+" if w[0] else "-", w[1], w[2], w[3], w[4], w[5], w[6], w[7],
+			w[8], rad_to_deg(w[9]), w[10], w[11], w[12] * 100.0]
 	label.text = text
 
 
@@ -145,6 +145,18 @@ func _draw_vectors() -> void:
 			_line(contact, contact + inverse * wheel.normal * wheel.load * 0.00025, Color.GREEN)
 			_line(contact, contact + inverse * forward * wheel.fx * 0.00025, Color.RED)
 			_line(contact, contact + inverse * right * wheel.fy * 0.00025, Color.CORNFLOWER_BLUE)
+	if body is DriveableVehicle:
+		var car := body as DriveableVehicle
+		for index in car.suspension_visuals.size():
+			var rig := car.suspension_visuals[index]
+			var upright := car.global_transform.affine_inverse() * car.uprights[index].global_transform
+			var ball: Vector3 = upright * rig.ball_in_upright
+			_line(rig.arm_inner_a, rig.arm_tip, Color.ORANGE)
+			_line(rig.arm_inner_b, rig.arm_tip, Color.ORANGE)
+			_line(rig.arm_tip, ball, Color.RED)
+			_line(rig.strut_upper, upright * rig.lower_in_upright, Color.MAGENTA)
+			_line(rig.steering_anchor, upright * rig.steering_outer_local, Color.CYAN)
+			_line(rig.shaft_inner, upright * rig.shaft_outer_local, Color.VIOLET)
 	lines.surface_end()
 
 

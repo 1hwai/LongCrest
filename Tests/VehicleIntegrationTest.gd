@@ -27,6 +27,8 @@ func run() -> void:
 	var main: Node3D = load("res://Scenes/World/Main.tscn").instantiate()
 	root.add_child(main)
 	var car: DriveableVehicle = main.get_node("S1E2")
+	if DisplayServer.get_name() == "headless":
+		car.engine_audio.stream = null
 	var player: LongCrestPlayer = main.get_node("Player")
 	await ticks(1.8)
 	var ray: RayCast3D = player.get_node("Head/InteractionRay")
@@ -41,6 +43,25 @@ func run() -> void:
 	var chase := car.chase_camera.current
 	await tap("vehicle_camera")
 	var cockpit := car.cockpit_camera.current
+	await tap("wheelhouse_view")
+	var wheelhouse_open := car.wheelhouse.visible and car.wheelhouse.viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS
+	await tap("vehicle_camera")
+	var wheelhouse_chase := car.wheelhouse.visible and car.chase_camera.current
+	await tap("vehicle_camera")
+	await tap("wheelhouse_corner")
+	await tap("wheelhouse_lines")
+	var wheelhouse_ok: bool = (wheelhouse_open and wheelhouse_chase and car.wheelhouse.corner == 1 and car.wheelhouse.skeleton
+		and car.wheelhouse.camera.cull_mask == car.wheelhouse.PIPE_LAYER)
+	if "--capture" in OS.get_cmdline_user_args():
+		await RenderingServer.frame_post_draw
+		var image := root.get_texture().get_image()
+		image.save_png("/tmp/longcrest-wheelhouse-lines.png")
+	await tap("wheelhouse_lines")
+	if "--capture" in OS.get_cmdline_user_args():
+		await RenderingServer.frame_post_draw
+		var image := root.get_texture().get_image()
+		image.save_png("/tmp/longcrest-wheelhouse-mesh.png")
+	await tap("wheelhouse_view")
 	await tap("vehicle_telemetry")
 	await tap("vehicle_vectors")
 	await tap("vehicle_record")
@@ -65,11 +86,10 @@ func run() -> void:
 		roll = maxf(roll, absf(car.rotation.z))
 		finite = finite and car.position.is_finite() and car.linear_velocity.is_finite() and is_finite(car.engine.omega)
 		for wheel in car.wheels:
+			road = road or (wheel.surface_body != null and str(wheel.surface_body.get_path()).contains("/Road/"))
 			finite = finite and is_finite(wheel.omega) and is_finite(wheel.load)
 			grip = maxf(grip, wheel.usage)
-			for j in wheel.get_collision_count():
-				var hit := wheel.get_collider(j) as Node
-				road = road or (hit != null and str(hit.get_path()).contains("/Road/"))
+
 	key("vehicle_throttle", false)
 	await tap("vehicle_record")
 	await tap("vehicle_vectors")
@@ -99,12 +119,12 @@ func run() -> void:
 	var exit_ok := not player.driving and not player.body_collision.disabled and player.is_on_floor()
 	print("H hz=",Engine.physics_ticks_per_second," distance m=",distance," speed m/s=",speed,
 		" pitch deg=",rad_to_deg(pitch)," roll deg=",rad_to_deg(roll)," max grip=",grip,
-		" casts/tire/drivetrain mean/peak µs=",sum_usec / count,"/",peak_usec)
+		" force callback mean/peak µs=",sum_usec / count,"/",peak_usec)
 	print("H road=",road," finite=",finite," cockpit/chase=",cockpit,"/",chase,
-		" debug=",debug_hud," moving/blocked exit safe=",safe_moving,"/",blocked,
+		" debug=",debug_hud," wheelhouse=",wheelhouse_ok," moving/blocked exit safe=",safe_moving,"/",blocked,
 		" reset=",reset," exit=",exit_ok)
-	var passed := (distance > 3.0 and speed > 4.0 and finite and grip <= 1.0001 and road
-		and cockpit and chase and debug_hud and safe_moving and blocked and reset and exit_ok)
+	var passed := (distance > 3.0 and speed > 4.0 and finite and car.reduced_suspension and grip <= 1.0001 and road
+		and cockpit and chase and debug_hud and wheelhouse_ok and safe_moving and blocked and reset and exit_ok)
 	main.queue_free()
 	await ticks(0.1)
 	quit(0 if passed else 1)

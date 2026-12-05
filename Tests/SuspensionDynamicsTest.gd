@@ -9,7 +9,8 @@ const BODY_COLUMNS := ["t", "y", "vy", "ay", "pitch", "roll", "pitch_rate", "rol
 	"speed", "chassis_contacts", "chassis_surface", "x", "z"]
 const WHEEL_COLUMNS := ["grounded", "compression", "compression_speed", "spring", "damper", "bump",
 	"load", "point_x", "point_y", "point_z", "normal_x", "normal_y", "normal_z", "projection",
-	"fraction", "pose_error", "surface", "loss_count", "air_time"]
+	"fraction", "pose_error", "surface", "loss_count", "air_time", "unsprung_mass",
+	"unsprung_compression", "unsprung_speed", "unsprung_acceleration", "tire_compression"]
 
 var hz := 120
 var variant := "current"
@@ -56,11 +57,16 @@ func run_case(kind: String) -> void:
 	var arena := Node3D.new()
 	root.add_child(arena)
 	if real_world:
-		arena.add_child(load(FINLAND).instantiate())
+		var world: Node3D = load(FINLAND).instantiate()
+		if "--rigid-gravel" in OS.get_cmdline_user_args():
+			world.set("gravel_stiffness", 0.0)
+		arena.add_child(world)
 	else:
 		surface(arena, "Flat", Vector3(0, -0.5, 0), Vector3(100, 1, 160))
 	var body: DynamicsBody = load(CAR).instantiate() if real_world else FIXTURE.instantiate()
-	if gravel:
+	if "--finland" in OS.get_cmdline_user_args():
+		body.setup = preload("res://Assets/Vehicles/QuattroS1E2/DynamicsFinland.tres")
+	elif gravel:
 		body.setup = load("res://Assets/Vehicles/QuattroS1E2/DynamicsGravel.tres")
 	body.max_contacts_reported = 16
 	body.contact_monitor = true
@@ -146,7 +152,9 @@ func run_case(kind: String) -> void:
 			row.append_array([int(w.grounded), w.compression, w.compression_speed,
 				w.spring_force, w.damper_force, w.bump_force, w.load,
 				w.contact.x, w.contact.y, w.contact.z, w.normal.x, w.normal.y, w.normal.z,
-				w.projection, w.cast_fraction, w.cast_pose_error, surface_name(hit), losses[i], airtime[i]])
+				w.projection, w.cast_fraction, w.cast_pose_error, surface_name(hit), losses[i], airtime[i],
+				w.unsprung_mass, w.unsprung_compression, w.unsprung_speed, w.unsprung_acceleration,
+				w.tire_compression])
 		file.store_csv_line(PackedStringArray(row))
 	file.close()
 	if kind == "overlap" and variant != "baseline":
@@ -165,8 +173,16 @@ func audit(body: DynamicsBody, loads: PackedFloat64Array, travel: PackedFloat64A
 	if state != null:
 		var axes := state.transform.basis
 		actual_tensor = axes.transposed() * state.inverse_inertia_tensor.inverse() * axes
-	print("AUDIT ", hz, " Hz mass=", body.mass, " com=", body.center_of_mass, " inertia_diagonal=", body.inertia,
+	var corner_mass := 0.0
+	for wheel in body.wheels:
+		corner_mass += wheel.unsprung_mass
+	var total_support := loads[0] + loads[1] + loads[2] + loads[3]
+	print("AUDIT ", hz, " Hz sprung_mass=", body.mass, " unsprung_mass=", corner_mass,
+		" modeled_total=", body.mass + corner_mass, " configured_total=", setup.mass,
+		" sprung_com=", body.center_of_mass, " sprung_inertia_diagonal=", body.inertia,
 		" runtime_inertia_local=", actual_tensor, " bounce=", material.bounce if material != null else 0.0)
+	print("AUDIT support_N=", total_support, " expected_weight_N=", setup.mass * 9.81,
+		" error_percent=", (total_support / (setup.mass * 9.81) - 1.0) * 100.0)
 	var axle_load := Vector2.ZERO
 	for i in body.wheels.size():
 		var axle := 0 if i < 2 else 1
@@ -180,7 +196,12 @@ func audit(body: DynamicsBody, loads: PackedFloat64Array, travel: PackedFloat64A
 			" bump/rebound_remaining=", setup.bump - travel[i], "/", setup.rebound + travel[i],
 			" bump_rate=", setup.bump_stop_rate, " Hz=", sqrt(k / supported) / TAU,
 			" zeta=", Vector2(setup.compression[axle], setup.relaxation[axle]) / critical)
-	print("AUDIT axle_load_N=", axle_load, " tire_vertical_spring=false unsprung_translation=false")
+		print("AUDIT ", NAMES[i], " unsprung_m=", body.wheels[i].unsprung_mass,
+			" q_m=", body.wheels[i].unsprung_compression, " qdot_mps=", body.wheels[i].unsprung_speed,
+			" qddot_mps2=", body.wheels[i].unsprung_acceleration,
+			" tire_delta_m=", body.wheels[i].tire_compression)
+	print("AUDIT axle_load_N=", axle_load, " tire_k_Npm=", setup.tire_radial_stiffness,
+		" tire_c_Nspm=", setup.tire_radial_damping, " antiroll_Npm=", setup.anti_roll_bar)
 
 
 func surface(arena: Node3D, label: String, at: Vector3, dimensions: Vector3) -> void:

@@ -16,20 +16,42 @@ var speed_plan := PackedFloat32Array()
 var segment := 0
 var reverse_route := false
 var gravel := false
+var finland := false
+var custom_setup := ""
 var pace := "race"
 var hz := 120
 var output := "/tmp/longcrest-rally-validation"
 var replay_path := ""
 var suffix := ""
 var aftermath := false
+var steady_entry := false
+var grip_scale := 1.0
+var sector_only := false
+
+
+func route_gate(distance: float) -> Vector3:
+	for i in range(1, stations.size()):
+		if stations[i] >= distance:
+			return line[i - 1].lerp(line[i], inverse_lerp(stations[i - 1], stations[i], distance))
+	return line[-1]
 
 
 func _initialize() -> void:
 	for arg in OS.get_cmdline_user_args():
-		if arg == "--aftermath":
+		if arg == "--steady-entry":
+			steady_entry = true
+		elif arg.begins_with("--grip-scale="):
+			grip_scale = clampf(float(arg.trim_prefix("--grip-scale=")), 0.5, 1.5)
+		elif arg == "--sector":
+			sector_only = true
+		elif arg == "--aftermath":
 			aftermath = true
 		elif arg == "--reverse":
 			reverse_route = true
+		elif arg.begins_with("--setup="):
+			custom_setup = arg.trim_prefix("--setup=")
+		elif arg == "--finland":
+			finland = true
 		elif arg == "--gravel":
 			gravel = true
 		elif arg == "--60":
@@ -70,9 +92,9 @@ func load_route() -> void:
 
 
 func plan_speed() -> void:
-	var speed_cap: float = {"recce": 23.0, "race": 33.0, "attack": 40.0, "notes": 28.0, "club": 25.5}[pace]
-	var corner_budget: float = {"recce": 3.7, "race": 5.1, "attack": 6.4, "notes": 4.2, "club": 4.1}[pace]
-	var braking_budget: float = {"recce": 4.1, "race": 5.0, "attack": 5.7, "notes": 4.6, "club": 4.4}[pace]
+	var speed_cap: float = {"recce": 23.0, "race": 33.0, "attack": 40.0, "notes": 28.0, "club": 25.5, "survey": 25.5}[pace]
+	var corner_budget: float = {"recce": 3.7, "race": 5.1, "attack": 6.4, "notes": 4.2, "club": 4.1, "survey": 4.1}[pace]
+	var braking_budget: float = {"recce": 4.1, "race": 5.0, "attack": 5.7, "notes": 4.6, "club": 4.4, "survey": 4.4}[pace]
 	speed_plan.resize(line.size())
 	speed_plan.fill(speed_cap)
 	for i in range(4, line.size() - 4):
@@ -89,6 +111,16 @@ func plan_speed() -> void:
 			# Reproduce the recce pace through the instrumented crest and rollover sectors.
 			if from_start >= 54.0 and from_start <= 85.0 or from_start >= 285.0 and from_start <= 510.0:
 				speed_plan[i] = minf(speed_plan[i], 21.0)
+	if pace == "survey":
+		# Sample the raw road profile at its authored station spacing. The
+		# smoothed racing line removes short crests that unload the tires.
+		for i in range(1, line.size() - 1):
+			var incoming := line[i] - line[i - 1]
+			var outgoing := line[i + 1] - line[i]
+			var spacing := (incoming.length() + outgoing.length()) * 0.5
+			var curvature := (outgoing.normalized() - incoming.normalized()) / spacing
+			var vertical_limit := sqrt(3.0 / maxf(absf(curvature.y), 0.001))
+			speed_plan[i] = minf(speed_plan[i], vertical_limit)
 	for i in range(speed_plan.size() - 2, -1, -1):
 		var distance := stations[i + 1] - stations[i]
 		speed_plan[i] = minf(speed_plan[i], sqrt(speed_plan[i + 1] ** 2 + 2.0 * braking_budget * distance))
@@ -150,8 +182,22 @@ func select_gear(body: DriveableVehicle, gear: int) -> void:
 		body.controls.shift_remaining = 0.20
 
 
+func patch_normal_spread(normals: PackedVector3Array) -> float:
+	if normals.is_empty():
+		return 0.0
+	var reference := normals[floori(normals.size() * 0.5)]
+	var alignment := 1.0
+	for sample in normals:
+		alignment = minf(alignment, reference.dot(sample))
+	return rad_to_deg(acos(clampf(alignment, -1.0, 1.0)))
+
+
 func run() -> void:
-	if pace not in ["recce", "race", "attack", "notes", "club"]:
+	if ((steady_entry or sector_only) and reverse_route) or (steady_entry and not replay_path.is_empty()):
+		push_error("Sector trials require the forward route; steady entry cannot use replay")
+		quit(1)
+		return
+	if pace not in ["recce", "race", "attack", "notes", "club", "survey"]:
 		push_error("Unknown pace")
 		quit(1)
 		return
@@ -162,15 +208,16 @@ func run() -> void:
 		return
 	plan_speed()
 	DirAccess.make_dir_recursive_absolute(output)
-	var tag := "%s_%s_%s_%d%s" % ["gravel" if gravel else "fixed",
+	var tag := "%s_%s_%s_%d%s" % ["finland" if finland else ("gravel" if gravel else "fixed"),
 		"reverse" if reverse_route else "forward", pace, hz, suffix]
 	var trace := FileAccess.open(output.path_join(tag + ".csv"), FileAccess.WRITE)
 	if trace == null:
 		quit(1)
 		return
-	var columns := "tick,time_s,station_m,x,y,z,speed_m_s,target_m_s,cross_track_m,half_width_m,steer,throttle,brake,gear,ay_m_s2,roll_deg,up_dot,road_wheels,grounded_wheels,chassis_contact,peak_load_N,peak_damper_N,event"
+	var columns := "tick,time_s,station_m,x,y,z,speed_m_s,target_m_s,cross_track_m,half_width_m,steer,throttle,brake,gear,ay_m_s2,roll_deg,up_dot,road_wheels,grounded_wheels,chassis_contact,peak_load_N,peak_damper_N,event,lateral_accel_m_s2,review_sector,chassis_shape,chassis_impulse_Ns"
 	for corner in ["FL","FR","RL","RR"]:
-		for field in ["grounded","compression_m","load_N","damper_N","normal_x","normal_y","normal_z","slip"]:
+		for field in ["grounded","compression_m","load_N","damper_N","spring_N","bump_N","axial_N","normal_x","normal_y","normal_z","slip","surface_compression_m",
+				"fx_N","fy_N","usage","normal_tilt_deg","patch_load_sum_N","patch_load_max_N","patch_half_length_m","patch_normal_spread_deg"]:
 			columns += ",%s_%s" % [corner, field]
 	trace.store_line(columns)
 	var playback: FileAccess
@@ -181,21 +228,54 @@ func run() -> void:
 			return
 		playback.get_csv_line()
 	var world: Node3D = WORLD.instantiate()
+	if "--rigid-gravel" in OS.get_cmdline_user_args():
+		world.set("gravel_stiffness", 0.0)
+	if "--elastic-gravel" in OS.get_cmdline_user_args():
+		world.set("gravel_damping", 0.0)
 	root.add_child(world)
 	var car: DriveableVehicle = CAR.instantiate()
-	if gravel:
+	if not custom_setup.is_empty():
+		car.setup = load(custom_setup) as VehicleSetup
+		if car.setup == null:
+			car.free()
+			quit(1)
+			return
+	elif finland:
+		car.setup = preload("res://Assets/Vehicles/QuattroS1E2/DynamicsFinland.tres")
+	elif gravel:
 		car.setup = GRAVEL
-	car.position = line[0] + Vector3.UP * 0.08
 	var heading := horizontal(line[3] - line[0])
+	if grip_scale != 1.0:
+		car.setup = car.setup.duplicate()
+		car.setup.friction *= grip_scale
+	car.position = line[0] + Vector3.UP * 0.08
+	var entry := route_gate(695.0)
+	var exit := route_gate(720.0)
+	var entry_direction := horizontal(route_gate(696.0) - route_gate(694.0)).normalized()
+	var exit_direction := horizontal(route_gate(721.0) - route_gate(719.0)).normalized()
+	if steady_entry:
+		car.position = entry + Vector3.UP * 0.08
+		heading = entry_direction
+		while segment + 1 < stations.size() - 1 and stations[segment + 1] < 695.0:
+			segment += 1
 	car.rotation.y = atan2(-heading.x, -heading.z)
 	car.max_contacts_reported = 16
 	car.contact_monitor = true
+	car.capture_chassis_contacts = true
 	world.add_child(car)
 	car.engine.toggle()
 	for i in roundi(1.5 * hz):
 		await physics_frame
 	car.controls.parked = false
-	var previous_v := car.linear_velocity.y
+	if steady_entry:
+		car.transmission.gear = 2
+		car.linear_velocity = (route_gate(696.0) - route_gate(694.0)).normalized() * 13.0
+		car.engine.omega = car.linear_velocity.length() / car.setup.radius * car.transmission.ratio(car.setup)
+		for wheel in car.wheels:
+			wheel.omega = car.linear_velocity.length() / car.setup.radius
+	var previous_v := car.linear_velocity
+	var sector_entered := steady_entry
+	var sector_exited := false
 	var result := "timeout"
 	var top_speed := 0.0
 	var max_progress := 0.0
@@ -224,8 +304,13 @@ func run() -> void:
 		max_progress = maxf(max_progress, station)
 		var speed := car.linear_velocity.length()
 		top_speed = maxf(top_speed, speed)
-		var ay := (car.linear_velocity.y - previous_v) * hz
-		previous_v = car.linear_velocity.y
+		var accel := (car.linear_velocity - previous_v) * hz
+		var ay := accel.y
+		previous_v = car.linear_velocity
+		if not reverse_route and horizontal(pos - entry).length() < 12.0 and (pos - entry).dot(entry_direction) >= 0.0:
+			sector_entered = true
+		if sector_entered and (pos - exit).dot(exit_direction) >= 0.0:
+			sector_exited = true
 		peak_accel = maxf(peak_accel, absf(ay))
 		var roll := rad_to_deg(car.rotation.z)
 		max_roll = maxf(max_roll, absf(roll))
@@ -273,21 +358,39 @@ func run() -> void:
 			car.controls.brake = float(row[12])
 			select_gear(car,int(row[13]))
 			target = float(row[7])
+		elif steady_entry:
+			car.controls.steering = steer_target(station, speed, car)
+			car.controls.throttle = 0.15
+			car.controls.brake = 0.0
+			target = 13.0
 		else:
 			target = drive(car, station, speed)
 		full_throttle_ticks += int(car.controls.throttle >= 0.99)
 		var sample: Array = [tick,timer,station,pos.x,pos.y,pos.z,speed,target,
 			projection.y,projection.z,car.controls.steering,car.controls.throttle,car.controls.brake,
-			car.transmission.gear,ay,roll,up,on_road,grounded,int(hull),load_peak,damper_peak,onset]
+			car.transmission.gear,ay,roll,up,on_road,grounded,int(hull),load_peak,damper_peak,onset,accel.dot(car.global_basis.x),int(sector_entered and not sector_exited),
+			car.strongest_chassis_contact,car.strongest_chassis_impulse]
 		for wheel in car.wheels:
+			var patch_peak := 0.0
+			var patch_sum := 0.0
+			for cell_load in wheel.patch_sample_loads:
+				patch_peak = maxf(patch_peak, cell_load)
+				patch_sum += cell_load
 			sample.append_array([int(wheel.grounded),wheel.compression,wheel.load,wheel.damper_force,
-				wheel.normal.x,wheel.normal.y,wheel.normal.z,wheel.slip])
+				wheel.spring_force,wheel.bump_force,wheel.suspension_force,
+				wheel.normal.x,wheel.normal.y,wheel.normal.z,wheel.slip,wheel.surface_compression,
+				wheel.fx,wheel.fy,wheel.usage,rad_to_deg(acos(clampf(wheel.normal.y, -1.0, 1.0))),
+				patch_sum,patch_peak,
+				wheel.patch_half_length,patch_normal_spread(wheel.patch_normals)])
 		trace.store_csv_line(PackedStringArray(sample))
 		if not pos.is_finite() or not car.linear_velocity.is_finite():
 			result = "non-finite"
 			break
 		if terminal_tick >= 0:
 			continue
+		if (steady_entry or sector_only) and sector_exited:
+			result = "sector finished"
+			break
 		if station >= stations[-1] - 5.0 and projection.y <= projection.z:
 			result = "finished"
 			break
@@ -318,4 +421,4 @@ func run() -> void:
 	world.queue_free()
 	for i in 3:
 		await physics_frame
-	quit(0 if result in ["finished","replayed","off course","rollover","drop","stalled","timeout"] else 1)
+	quit(0 if result in ["finished","sector finished","replayed","off course","rollover","drop","stalled","timeout"] else 1)

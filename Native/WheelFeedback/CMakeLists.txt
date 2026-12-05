@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(longcrest_wheel LANGUAGES CXX)
+find_package(SDL3 CONFIG REQUIRED)
+add_executable(longcrest_wheel wheel.cpp)
+target_compile_features(longcrest_wheel PRIVATE cxx_std_17)
+target_link_libraries(longcrest_wheel PRIVATE SDL3::SDL3)
+install(TARGETS longcrest_wheel RUNTIME DESTINATION .)

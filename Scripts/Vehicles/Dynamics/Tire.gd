@@ -30,7 +30,7 @@ static func step(wheel: DynamicsWheel, state: PhysicsDirectBodyState3D, setup: V
 		free_omega = move_toward(free_omega, 0.0, rolling_step)
 		var cap := setup.friction * wheel.grip * wheel.load * dt
 		var arm := wheel.contact - state.transform.origin - state.center_of_mass
-		var compliance := Vector2(_inverse_mass(state, arm, forward), _inverse_mass(state, arm, right))
+		var compliance := Vector2(_inverse_mass(state, setup, arm, forward), _inverse_mass(state, setup, arm, right))
 		var reference := maxf(absf(speed.x), absf(rim_speed))
 		var blend := smoothstep(0.35, 2.0, maxf(reference, absf(speed.y)))
 		# At a crawl, use a bounded velocity constraint. At speed, recover the
@@ -58,14 +58,23 @@ static func step(wheel: DynamicsWheel, state: PhysicsDirectBodyState3D, setup: V
 		wheel.fx = impulse.x / dt
 		wheel.fy = impulse.y / dt
 		wheel.usage = impulse.length() / cap if cap > 0.0 else 0.0
-		state.apply_force(forward * wheel.fx + right * wheel.fy, wheel.contact - state.transform.origin)
+		var tire_force := forward * wheel.fx + right * wheel.fy
+		var force_scale := setup.sprung_mass / setup.mass if setup.sprung_mass > 0.0 else 1.0
+		var body_offset := wheel.contact - state.transform.origin
+		# Keep chassis translation consistent with the full vehicle mass while
+		# retaining the full contact moment against the full-assembly inertia.
+		state.apply_force(tire_force * force_scale, body_offset)
+		if force_scale < 1.0:
+			var torque_arm := body_offset - state.center_of_mass
+			state.apply_torque(torque_arm.cross(tire_force * (1.0 - force_scale)))
 	else:
 		wheel.omega = move_toward(free_omega, 0.0, brake_step)
 		wheel.applied_brake_torque = absf(free_omega - wheel.omega) * inertia / dt
 	wheel.spin = wrapf(wheel.spin + wheel.omega * dt, -PI, PI)
 
 
-static func _inverse_mass(state: PhysicsDirectBodyState3D, arm: Vector3, axis: Vector3) -> float:
+static func _inverse_mass(state: PhysicsDirectBodyState3D, setup: VehicleSetup, arm: Vector3, axis: Vector3) -> float:
 	var moment := arm.cross(axis)
 	# Four contacts solve against the same pre-step chassis velocity.
-	return 4.0 * (state.inverse_mass + moment.dot(state.inverse_inertia_tensor * moment))
+	var inverse_mass := 1.0 / setup.mass if setup.sprung_mass > 0.0 else state.inverse_mass
+	return 4.0 * (inverse_mass + moment.dot(state.inverse_inertia_tensor * moment))

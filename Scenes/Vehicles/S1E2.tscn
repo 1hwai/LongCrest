@@ -82,7 +82,9 @@ continuous_cd = true
 script = ExtResource("2_vehicle")
 setup = ExtResource("5_setup")
 wheel_spin_names = PackedStringArray("Wheel_FL_Spin", "Wheel_FR_Spin", "Wheel_RL_Spin", "Wheel_RR_Spin")
-wheel_caliper_names = PackedStringArray("Brake_Caliper_FL", "Brake_Caliper_FR", "Brake_Caliper_RL", "Brake_Caliper_RR")
+s1e2_suspension_visuals = true
+reduced_suspension = true
+wheel_upright_names = PackedStringArray("Upright_FL", "Upright_FR", "Upright_RL", "Upright_RR")
 
 [node name="VisualRig" parent="." instance=ExtResource("1_model")]
 rotation_degrees = Vector3(0, 180, 0)

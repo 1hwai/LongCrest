@@ -2,20 +2,50 @@ class_name VehicleSetup
 extends Resource
 
 enum Layout { FWD, RWD, AWD }
+enum TireContact { FACETED, CYLINDER, COMPLIANT }
 
 @export var mass := 1200.0
 @export var center_of_mass := Vector3(0, 0.6, 0)
 @export var inertia := Vector3(1500, 1600, 400)
+## When populated, `mass` remains the complete vehicle total. `sprung_inertia`
+## retains the full assembly's rotational inertia about the sprung CoM (minus
+## the wheel spin DOF), while unsprung translation is represented separately.
+@export var sprung_mass := 0.0
+@export var sprung_center_of_mass := Vector3.ZERO
+## Full roll/pitch/yaw inertia at the sprung CoM, with wheel spin removed.
+@export var sprung_inertia := Vector3.ZERO
+@export var unsprung_masses := PackedFloat32Array()
+## Effective unsprung CoM offsets from the wheel-center rest pose, FL, FR, RL, RR.
+@export var unsprung_com_offsets := PackedVector3Array()
 ## Positions and all indexed arrays are FL, FR, RL, RR.
 @export var mounts := PackedVector3Array()
 @export var radius := 0.31
+## Radial compliance values are initial estimates for the rigid tread assembly.
+@export var tire_contact := TireContact.COMPLIANT
+## Estimated mean contact pressure and effective tread width for the patch.
+@export_range(50000.0, 400000.0, 1000.0) var tire_patch_pressure := 185000.0
+@export_range(0.05, 0.5, 0.005) var tire_patch_width := 0.22
+@export var tire_radial_stiffness := 200000.0
+@export var tire_radial_damping := 900.0
+@export var tire_radial_travel := 0.045
+@export var tire_tread_mass := 8.0
+# Separate wheel rigid-body data from the wheel mass bake.
+@export var wheel_mass := 25.5
+@export var wheel_com_inset := 0.017047
+@export var wheel_transverse_inertia := Vector2(0.637481, 0.637442)
 @export var wheel_inertia := PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
 @export var rest := 0.46
 @export var bump := 0.15
 @export var rebound := 0.32
 @export var spring := Vector2(120000, 95000)
+## DriveTest/EAWRC-mapped wheel-equivalent anti-roll stiffness (N/m).
+@export var anti_roll_bar := Vector2.ZERO
 @export var compression := Vector2(3000, 3000)
 @export var relaxation := Vector2(3600, 3600)
+## Fast branches change the slope above the shaft speed threshold.
+@export var fast_damping_threshold := Vector2.ZERO
+@export var fast_compression := Vector2(3000, 3000)
+@export var fast_relaxation := Vector2(3600, 3600)
 @export var bump_stop_rate := 300000.0
 @export var friction := 1.1
 @export var longitudinal_stiffness := 80000.0
