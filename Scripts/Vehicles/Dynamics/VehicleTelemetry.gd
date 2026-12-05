@@ -1,9 +1,17 @@
 extends Node3D
 
+const RECORDING_DIR := "user://recordings"
+const FORMAT_VERSION := 1
 const WHEEL_NAMES := ["FL", "FR", "RL", "RR"]
 const VEHICLE_COLUMNS := ["time_s", "speed_m_s", "engine_rad_s", "engine_Nm", "gear",
 	"clutch_Nm", "clutch_slip_rad_s", "long_accel_m_s2", "lat_accel_m_s2",
-	"pitch_rad", "roll_rad", "step_us"]
+	"pitch_rad", "roll_rad", "step_us", "vert_accel_m_s2"]
+## State at the start of the tick and the controls applied during it. Enough to replay.
+const REPLAY_COLUMNS := ["pos_x", "pos_y", "pos_z", "quat_x", "quat_y", "quat_z", "quat_w",
+	"vel_x", "vel_y", "vel_z", "ang_vel_x", "ang_vel_y", "ang_vel_z",
+	"input_steering", "input_throttle", "input_brake", "input_clutch", "parking", "parked",
+	"auto_clutch", "shift_remaining_s", "steer_angle_rad", "engine_running", "engine_starting",
+	"input_device", "recover", "marker"]
 const WHEEL_COLUMNS := ["grounded", "omega_rad_s", "compression_m", "compression_speed_m_s",
 	"antiroll_N", "Fz_N", "Fx_N", "Fy_N", "slip_ratio", "slip_angle_rad", "drive_Nm", "brake_Nm", "grip_usage"]
 
@@ -15,14 +23,29 @@ const WHEEL_COLUMNS := ["grounded", "omega_rad_s", "compression_m", "compression
 var lines := ImmediateMesh.new()
 var material := StandardMaterial3D.new()
 var recording: FileAccess
+var recording_path := ""
 var elapsed := 0.0
 var hud_delay := 0.0
+var marker_count := 0
+var pending_marker := 0
+var unflushed_rows := 0
+var status_layer := CanvasLayer.new()
+var status_label := Label.new()
 
 
 func _ready() -> void:
 	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	material.vertex_color_use_as_albedo = true
 	vectors.mesh = lines
+	status_label.add_theme_color_override("font_color", Color(1.0, 0.25, 0.2))
+	status_label.add_theme_font_size_override("font_size", 22)
+	status_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	status_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	status_label.offset_right = -20.0
+	status_label.offset_top = 16.0
+	status_layer.add_child(status_label)
+	status_layer.hide()
+	add_child(status_layer)
 	if body is DriveableVehicle:
 		body.driver_changed.connect(_driver_changed)
 	set_process(false)
@@ -39,11 +62,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		vectors.visible = not vectors.visible
 	elif event.is_action_pressed("vehicle_record"):
 		if recording == null:
-			_begin_recording()
+			begin_recording()
 		else:
-			recording.close()
-			recording = null
-		set_physics_process(recording != null)
+			end_recording()
+	elif event.is_action_pressed("vehicle_marker"):
+		if recording != null:
+			marker_count += 1
+			pending_marker = marker_count
+			status_label.text = "REC  M%d" % marker_count
+			print("Vehicle telemetry marker %d at %.2f s" % [marker_count, elapsed])
 	else:
 		return
 	set_process(panel.visible or vectors.visible)
@@ -60,19 +87,23 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	elapsed += delta
 	var row := _vehicle_row(elapsed)
+	row.append_array(_replay_row(pending_marker))
+	pending_marker = 0
 	for wheel in body.wheels:
 		row.append_array(_wheel_row(wheel))
 	recording.store_csv_line(PackedStringArray(row))
+	elapsed += delta
+	unflushed_rows += 1
+	if unflushed_rows >= Engine.physics_ticks_per_second:
+		recording.flush()
+		unflushed_rows = 0
 
 
 func _driver_changed(occupied: bool) -> void:
 	if occupied:
 		return
-	if recording != null:
-		recording.close()
-		recording = null
+	end_recording()
 	panel.hide()
 	vectors.hide()
 	set_process(false)
@@ -80,31 +111,88 @@ func _driver_changed(occupied: bool) -> void:
 
 
 func _exit_tree() -> void:
-	if recording != null:
-		recording.close()
+	end_recording()
 
 
-func _begin_recording() -> void:
-	var stamp := Time.get_datetime_string_from_system().replace(":", "-")
-	var path := "user://vehicle_%s_%d.csv" % [stamp, Time.get_ticks_msec()]
+## Starts a CSV recording plus a JSON sidecar (scene, vehicle, tick rate).
+## Returns the CSV path, or an empty string on failure.
+func begin_recording(path := "", extra_meta := {}) -> String:
+	end_recording()
+	if path.is_empty():
+		var stamp := Time.get_datetime_string_from_system().replace(":", "-")
+		path = "%s/drive_%s.csv" % [RECORDING_DIR, stamp]
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	recording = FileAccess.open(path, FileAccess.WRITE)
 	if recording == null:
 		push_warning("Could not write vehicle telemetry: %s" % FileAccess.get_open_error())
-		return
+		return ""
 	var columns := PackedStringArray(VEHICLE_COLUMNS)
+	columns.append_array(PackedStringArray(REPLAY_COLUMNS))
 	for wheel in WHEEL_NAMES:
 		for field in WHEEL_COLUMNS:
 			columns.append("%s_%s" % [wheel, field])
 	recording.store_csv_line(columns)
-	elapsed = 0.0
+	recording_path = path
+	elapsed = float(extra_meta.get("start_time_s", 0.0))
+	marker_count = 0
+	pending_marker = 0
+	unflushed_rows = 0
+	_write_meta(path, extra_meta)
+	status_label.text = "REC"
+	status_layer.show()
+	set_physics_process(true)
 	print("Vehicle telemetry: ", ProjectSettings.globalize_path(path))
+	return path
+
+
+func end_recording() -> void:
+	if recording == null:
+		return
+	recording.close()
+	recording = null
+	status_layer.hide()
+	set_physics_process(false)
+	print("Vehicle telemetry saved: ", ProjectSettings.globalize_path(recording_path))
+
+
+func _write_meta(csv_path: String, extra_meta: Dictionary) -> void:
+	var scene := get_tree().current_scene
+	var meta := {
+		"format": FORMAT_VERSION,
+		"godot": Engine.get_version_info().string,
+		"physics_hz": Engine.physics_ticks_per_second,
+		"recorded_at": Time.get_datetime_string_from_system(),
+		"scene": scene.scene_file_path if scene != null else "",
+		"vehicle_path": String(scene.get_path_to(body)) if scene != null else "",
+		"vehicle_scene": body.scene_file_path,
+		"setup": body.setup.resource_path,
+	}
+	meta.merge(extra_meta, true)
+	var file := FileAccess.open(csv_path.get_basename() + ".json", FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(meta, "\t"))
 
 
 func _vehicle_row(time: float) -> Array:
 	var attitude := body.global_basis.get_euler()
 	return [time, body.linear_velocity.length(), body.engine.omega, body.engine.torque,
 		body.transmission.gear, body.clutch.torque, body.clutch.slip,
-		-body.acceleration_local.z, body.acceleration_local.x, attitude.x, attitude.z, body.step_usec]
+		-body.acceleration_local.z, body.acceleration_local.x, attitude.x, attitude.z, body.step_usec,
+		body.acceleration_local.y]
+
+
+func _replay_row(marker: int) -> Array:
+	var pose := body.global_transform
+	var rotation := pose.basis.get_rotation_quaternion()
+	var velocity := body.linear_velocity
+	var spin := body.angular_velocity
+	var controls := body.controls
+	return [pose.origin.x, pose.origin.y, pose.origin.z, rotation.x, rotation.y, rotation.z, rotation.w,
+		velocity.x, velocity.y, velocity.z, spin.x, spin.y, spin.z,
+		controls.steering, controls.throttle, controls.brake, controls.clutch_pedal,
+		int(controls.parking), int(controls.parked), int(controls.automatic_clutch),
+		controls.shift_remaining, body.steering.angle, int(body.engine.running),
+		int(body.engine.starting), controls.input_device, int(body.reset_requested), marker]
 
 
 func _wheel_row(wheel: DynamicsWheel) -> Array:

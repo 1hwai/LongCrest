@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/home/hawon/Applications/Godot --headless:*)",
+      "Bash(~/Applications/Godot --headless:*)",
+      "Bash(python3 Tests/:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ]
+  }
+}

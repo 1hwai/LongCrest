@@ -378,6 +378,19 @@ func integrate_unsprung(state: PhysicsDirectBodyState3D, setup: VehicleSetup,
 	position.y = hub.y
 
 
+## Restores recorded suspension travel. The previous load sizes the first contact patch.
+func restore_suspension(setup: VehicleSetup, travel: float, travel_speed: float, previous_load: float) -> void:
+	reset_unsprung()
+	load = previous_load
+	if unsprung_mass <= 0.0:
+		return
+	unsprung_compression = clampf(travel, -setup.rebound, setup.bump)
+	unsprung_speed = travel_speed
+	hub.y = setup.mounts[wheel_index].y - setup.rest + unsprung_compression
+	position.y = hub.y
+	unsprung_initialized = true
+
+
 func reset_unsprung() -> void:
 	unsprung_initialized = false
 	grounded = false

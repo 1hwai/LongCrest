@@ -43,6 +43,21 @@ func _ready() -> void:
 		wheels[i].configure(setup.mounts[i], setup, self, i)
 
 
+## Puts the car into a recorded mid-drive state. Call between physics ticks.
+## `wheel_states` holds per-wheel [omega, compression, compression_speed, load].
+func restore_state(pose: Transform3D, linear: Vector3, angular: Vector3, wheel_states: Array) -> void:
+	global_transform = pose
+	linear_velocity = linear
+	angular_velocity = angular
+	previous_velocity = linear
+	for corner in reduced_corners:
+		corner.reset()
+	for i in wheels.size():
+		var values: Array = wheel_states[i]
+		wheels[i].omega = values[0]
+		wheels[i].restore_suspension(setup, values[1], values[2], values[3])
+
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if reset_requested:
 		reset_requested = false
