@@ -2,13 +2,5 @@
 .godot/
 /android/
 
-# Restore the vehicle model from the external asset archive.
-/Assets/Vehicles/QuattroS1E2/Render/vehicle.glb
-
 # Locally built suspension GDExtension binaries.
 /Native/Suspension/bin/
-
-# Local wheel feedback builds and their runtime library.
-/Native/WheelFeedback/longcrest_wheel
-/Native/WheelFeedback/longcrest_wheel.exe
-/Native/WheelFeedback/SDL3.dll
