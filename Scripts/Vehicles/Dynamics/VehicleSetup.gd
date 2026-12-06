@@ -47,9 +47,24 @@ enum TireContact { FACETED, CYLINDER, COMPLIANT }
 @export var fast_compression := Vector2(3000, 3000)
 @export var fast_relaxation := Vector2(3600, 3600)
 @export var bump_stop_rate := 300000.0
+## Tire force curve (Pacejka Magic Formula shape). Peak friction and slip
+## stiffnesses are for the reference surface (tire_grip 1) at the reference
+## load; surfaces scale them through their tire_* metadata.
 @export var friction := 1.1
+## Longitudinal (N per unit slip ratio) and cornering (N/rad) stiffness.
 @export var longitudinal_stiffness := 80000.0
 @export var lateral_stiffness := 90000.0
+## Load at which friction and stiffness apply. Zero means a quarter of the
+## vehicle weight.
+@export var tire_reference_load := 0.0
+## Slip ratio and slip angle (rad) at peak force.
+@export var tire_peak_slip_ratio := 0.12
+@export var tire_peak_slip_angle := 0.14
+## Fully sliding force over peak force.
+@export_range(0.3, 1.0, 0.01) var tire_sliding_ratio := 0.88
+## Change of peak friction per unit of (load - reference) / reference
+## (Magic Formula pDy2).
+@export_range(-0.5, 0.0, 0.01) var tire_load_sensitivity := -0.1
 @export var rolling_resistance := 0.015
 @export var steering_limit := 0.52
 ## Keyboard and gamepad command rate (rad/s). Racing wheels bypass it.

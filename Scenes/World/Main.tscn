@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="2"]
 [ext_resource type="Script" uid="uid://c2floxipmctln" path="res://Scripts/World/Main.gd" id="3"]
 [ext_resource type="PackedScene" path="res://Scenes/Vehicles/S1E2.tscn" id="4_vehicle"]
+[ext_resource type="Resource" uid="uid://bynv2g0wpmjpq" path="res://Assets/Vehicles/QuattroS1E2/DynamicsFinland.tres" id="5_setup"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.22, 0.43, 0.71, 1)
@@ -39,6 +40,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -483
 
 [node name="S1E2" parent="." unique_id=1176254375 instance=ExtResource("4_vehicle")]
 transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -4829.184, 166.178, 6534.904)
+setup = ExtResource("5_setup")
 
 [node name="Player" parent="." unique_id=1210111495 instance=ExtResource("2")]
 
