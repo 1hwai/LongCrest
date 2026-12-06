@@ -15,7 +15,7 @@ Godot 4.7.2 + Jolt 기반 심랠리. **물리 정확도가 최우선이고, 그�
 - 입력 장치: DS4 패드, 키보드. T300RS용 FFB 도우미는 `Native/WheelFeedback`.
 
 ## 주행 녹화·재생
-- 운전 중 F8 / DS4 Share = 녹화 시작·정지, F6 / DS4 터치패드 = "이상함" 마커.
+- 운전 중 `\` = 녹화 시작·정지(Esc 메뉴 → 조작 설정에서 변경), F6 / DS4 터치패드 = "이상함" 마커.
 - 저장 위치: `~/.local/share/godot/app_userdata/LongCrest/recordings/drive_*.csv` (+ 같은 이름 `.json`).
 - 요약·마커 보기: `python3 Tests/Replay/CompareRuns.py <drive.csv>`
 - 헤드리스 재생: `~/Applications/Godot --headless --path . --script Tests/Replay/ReplayDrive.gd -- --recording=<drive.csv> [--marker=N --pre=3 --post=2 | --from=s --to=s] [--setup=res://...tres] [--output=...]`

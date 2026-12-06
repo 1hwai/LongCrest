@@ -22,6 +22,7 @@ const SuspensionVisual = preload("res://Scripts/Vehicles/S1E2SuspensionVisual.gd
 @onready var engine_audio: AudioStreamPlayer3D = $Audio
 @onready var gauges: Label = $DrivingHUD/Gauges
 @onready var recovery_transform := global_transform
+@onready var drive_input: Node = get_node("/root/DriveInput")
 
 var wheelhouse: WheelhouseView
 var feedback := preload("res://Scripts/Vehicles/WheelFeedback.gd").new()
@@ -82,6 +83,8 @@ func enter(player: LongCrestPlayer) -> void:
 	driver = player
 	driver.begin_driving($DriverSeat.global_transform)
 	controls.parked = true
+	if drive_input.has_wheel():
+		drive_input.source = controls.InputDevice.STEERING_WHEEL
 	transmission.gear = 1
 	if not engine.running and not engine.starting:
 		engine.toggle()
@@ -94,33 +97,38 @@ func enter(player: LongCrestPlayer) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_instance_valid(driver):
 		return
-	if event is InputEventKey:
-		controls.input_device = controls.InputDevice.KEYBOARD
-	elif event is InputEventJoypadMotion or event is InputEventJoypadButton:
-		var device: int = event.device
-		var is_wheel := Input.get_joy_name(device).to_lower().contains("wheel")
-		controls.input_device = controls.InputDevice.STEERING_WHEEL if is_wheel else controls.InputDevice.GAMEPAD
-
 	if event.is_action_pressed("interact"):
 		exit_requested = true
-	elif event.is_action_pressed("vehicle_camera"):
+
+
+func _read_buttons() -> void:
+	var input := drive_input
+	if input.just_pressed("camera"):
 		chase_view = not chase_view
 		chase_arm.process_mode = Node.PROCESS_MODE_INHERIT if chase_view else Node.PROCESS_MODE_DISABLED
 		if chase_view:
 			chase_camera.make_current()
 		else:
 			cockpit_camera.make_current()
-	elif event.is_action_pressed("vehicle_recover"):
+	if input.just_pressed("recover"):
 		recovery_requested = true
-	elif event.is_action_pressed("vehicle_ignition"):
+	if input.just_pressed("ignition"):
 		engine.toggle()
-	elif event.is_action_pressed("vehicle_auto_clutch"):
+	if input.just_pressed("auto_clutch"):
 		controls.automatic_clutch = not controls.automatic_clutch
-	elif event.is_action_pressed("vehicle_gear_up"):
+	if input.just_pressed("gear_up"):
 		_shift(mini(transmission.gear + 1, setup.gears.size()))
-	elif event.is_action_pressed("vehicle_gear_down"):
-		if transmission.gear > 0 or linear_velocity.length() < STOP_SPEED:
-			_shift(maxi(transmission.gear - 1, -1))
+	if input.just_pressed("gear_down") and (transmission.gear > 0 or linear_velocity.length() < STOP_SPEED):
+		_shift(maxi(transmission.gear - 1, -1))
+	# H-shifter gates hold a gear while pressed and return to neutral on release.
+	for gear in range(-1, setup.gears.size() + 1):
+		if gear == 0:
+			continue
+		var action := "gear_reverse" if gear < 0 else "gear_%d" % gear
+		if input.just_pressed(action) and (gear > 0 or linear_velocity.length() < STOP_SPEED):
+			_shift(gear)
+		elif input.just_released(action) and transmission.gear == gear:
+			_shift(0)
 
 
 func _shift(next: int) -> void:
@@ -139,7 +147,8 @@ func _physics_process(_delta: float) -> void:
 		exit_requested = false
 		if _try_exit():
 			return
-	controls.read_actions()
+	_read_buttons()
+	controls.read_actions(drive_input, setup)
 	feedback.update(self, _delta)
 	if controls.throttle > 0.0 and transmission.gear != 0 and not controls.parking:
 		controls.parked = false

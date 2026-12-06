@@ -30,7 +30,11 @@ func run() -> void:
 	var start := car.position
 	var start_yaw := car.rotation.y
 	var peak_offset := 0.0
-	Input.action_press("vehicle_throttle")
+	root.get_node("DriveInput").load_defaults()
+	var throttle := InputEventKey.new()
+	throttle.physical_keycode = KEY_W
+	throttle.pressed = true
+	Input.parse_input_event(throttle)
 	for i in 4 * Engine.physics_ticks_per_second:
 		await physics_frame
 		peak_offset = maxf(peak_offset, absf(car.position.x - start.x))
@@ -46,7 +50,8 @@ func run() -> void:
 			" steer=", car.controls.steering, " wheel_target_deg=", wheel_angles,
 			" reduced_toe_deg_error_mm_arm_rad=", reduced_pose_data,
 			" rack_x_m=", car.reduced_corners[0].rack_position.x - car.reduced_corners[0].steering_inner.x if car.reduced_corners.size() >= 2 else 0.0)
-	Input.action_release("vehicle_throttle")
+	throttle.pressed = false
+	Input.parse_input_event(throttle)
 	var heading_error := absf(rad_to_deg(angle_difference(start_yaw, car.rotation.y)))
 	var forward_distance := start.z - car.position.z
 	print("Straight launch: ", forward_distance, " m forward, ", peak_offset,

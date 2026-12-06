@@ -86,7 +86,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	var start := Time.get_ticks_usec()
 	acceleration_local = state.transform.basis.inverse() * (state.linear_velocity - previous_velocity) / state.step
 	previous_velocity = state.linear_velocity
-	steering.step(controls.steering, setup, wheels, state.step)
+	steering.step(controls.steering, setup, wheels, state.step,
+		controls.input_device == DynamicsController.InputDevice.STEERING_WHEEL)
 	if not reduced_corners.is_empty():
 		var rack_travel := (reduced_corners[0].rack_travel_for(wheels[0].angle)
 			+ reduced_corners[1].rack_travel_for(wheels[1].angle)) * 0.5

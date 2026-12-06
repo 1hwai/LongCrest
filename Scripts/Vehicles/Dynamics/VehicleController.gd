@@ -12,14 +12,34 @@ var automatic_clutch := true
 var clutch_pedal := 0.0
 var shift_remaining := 0.0
 var input_device := InputDevice.KEYBOARD
+## Handwheel rotation past the rack lock, positive to the left (rad).
+var handwheel_excess := 0.0
 
 
-func read_actions() -> void:
-	throttle = Input.get_action_strength("vehicle_throttle")
-	steering = Input.get_axis("vehicle_right", "vehicle_left")
-	brake = Input.get_action_strength("vehicle_brake")
-	parking = Input.is_action_pressed("vehicle_parking_brake")
-	clutch_pedal = Input.get_action_strength("vehicle_clutch")
+## Reads the DriveInput autoload. A wheel either turns the handwheel 1:1
+## ("realistic") or spans the full rack lock over its rotation ("full").
+func read_actions(input: Node, setup: VehicleSetup) -> void:
+	input_device = input.source
+	handwheel_excess = 0.0
+	if input_device == InputDevice.STEERING_WHEEL and input.has_wheel():
+		var position: float = input.steering_position()
+		if input.settings.steering_mode == "full":
+			steering = clampf(position, -1.0, 1.0)
+		else:
+			apply_wheel(position * deg_to_rad(float(input.settings.wheel_rotation)) * 0.5, setup)
+	else:
+		steering = input.strength("steer_left") - input.strength("steer_right")
+	throttle = input.strength("throttle")
+	brake = input.strength("brake")
+	clutch_pedal = input.strength("clutch")
+	parking = input.is_pressed("handbrake")
+
+
+## Converts a handwheel angle to the steering command through the fixed ratio.
+func apply_wheel(handwheel: float, setup: VehicleSetup) -> void:
+	var lock := DynamicsSteering.lock_angle(setup) * setup.steering_ratio
+	steering = clampf(handwheel / lock, -1.0, 1.0)
+	handwheel_excess = handwheel - steering * lock
 
 
 func engagement(setup: VehicleSetup, omega: float, shaft_speed: float, delta: float) -> float:

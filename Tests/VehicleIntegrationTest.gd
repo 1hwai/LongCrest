@@ -22,8 +22,23 @@ func tap(action: String) -> void:
 	key(action, false)
 	await ticks(0.035)
 
+# Driving controls go through DriveInput's default key bindings.
+func drive_key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func drive_tap(code: Key) -> void:
+	drive_key(code, true)
+	await ticks(0.035)
+	drive_key(code, false)
+	await ticks(0.035)
+
 func run() -> void:
 	Input.use_accumulated_input = false
+	root.get_node("DriveInput").load_defaults()
 	var main: Node3D = load("res://Scenes/World/Main.tscn").instantiate()
 	root.add_child(main)
 	var car: DriveableVehicle = main.get_node("S1E2")
@@ -39,15 +54,15 @@ func run() -> void:
 		print("FAIL H boarding")
 		quit(1)
 		return
-	await tap("vehicle_camera")
+	await drive_tap(KEY_C)
 	var chase := car.chase_camera.current
-	await tap("vehicle_camera")
+	await drive_tap(KEY_C)
 	var cockpit := car.cockpit_camera.current
 	await tap("wheelhouse_view")
 	var wheelhouse_open := car.wheelhouse.visible and car.wheelhouse.viewport.render_target_update_mode == SubViewport.UPDATE_ALWAYS
-	await tap("vehicle_camera")
+	await drive_tap(KEY_C)
 	var wheelhouse_chase := car.wheelhouse.visible and car.chase_camera.current
-	await tap("vehicle_camera")
+	await drive_tap(KEY_C)
 	await tap("wheelhouse_corner")
 	await tap("wheelhouse_lines")
 	var wheelhouse_ok: bool = (wheelhouse_open and wheelhouse_chase and car.wheelhouse.corner == 1 and car.wheelhouse.skeleton
@@ -64,7 +79,7 @@ func run() -> void:
 	await tap("wheelhouse_view")
 	await tap("vehicle_telemetry")
 	await tap("vehicle_vectors")
-	await tap("vehicle_record")
+	await drive_tap(KEY_BACKSLASH)
 	var telemetry: Node = car.get_node("Telemetry")
 	var debug_hud: bool = telemetry.panel.visible and telemetry.vectors.visible and telemetry.recording != null
 	var start := car.position
@@ -76,7 +91,7 @@ func run() -> void:
 	var grip := 0.0
 	var finite := true
 	var road := false
-	key("vehicle_throttle", true)
+	drive_key(KEY_W, true)
 	for i in range(roundi(1.4 * Engine.physics_ticks_per_second)):
 		await physics_frame
 		count += 1
@@ -90,15 +105,15 @@ func run() -> void:
 			finite = finite and is_finite(wheel.omega) and is_finite(wheel.load)
 			grip = maxf(grip, wheel.usage)
 
-	key("vehicle_throttle", false)
-	await tap("vehicle_record")
+	drive_key(KEY_W, false)
+	await drive_tap(KEY_BACKSLASH)
 	await tap("vehicle_vectors")
 	await tap("vehicle_telemetry")
 	var distance := car.position.distance_to(start)
 	var speed := car.linear_velocity.length()
 	await tap("interact")
 	var safe_moving := player.driving
-	await tap("vehicle_recover")
+	await drive_tap(KEY_R)
 	await ticks(1.5)
 	var reset := car.position.distance_to(car.recovery_transform.origin) < 0.32
 	var obstacle := StaticBody3D.new()

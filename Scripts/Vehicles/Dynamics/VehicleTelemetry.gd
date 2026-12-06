@@ -48,23 +48,34 @@ func _ready() -> void:
 	add_child(status_layer)
 	if body is DriveableVehicle:
 		body.driver_changed.connect(_driver_changed)
+	var drive_input := get_node_or_null("/root/DriveInput")
+	if drive_input != null:
+		drive_input.action_pressed.connect(_on_drive_action)
 	set_process(false)
 	set_physics_process(false)
 
 
+func _on_drive_action(action: String) -> void:
+	if action != "record" or (body is DriveableVehicle and body.driver == null):
+		return
+	if recording == null:
+		begin_recording()
+	else:
+		end_recording()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if body is DriveableVehicle and body.driver == null:
+		return
+	# Pad shortcuts (DS4 Share, touchpad) must not fire from wheels or
+	# shifters, whose button indices overlap.
+	if event is InputEventJoypadButton and not Input.is_joy_known(event.device):
 		return
 	if event.is_action_pressed("vehicle_telemetry"):
 		panel.visible = not panel.visible
 		hud_delay = 0.0
 	elif event.is_action_pressed("vehicle_vectors"):
 		vectors.visible = not vectors.visible
-	elif event.is_action_pressed("vehicle_record"):
-		if recording == null:
-			begin_recording()
-		else:
-			end_recording()
 	elif event.is_action_pressed("vehicle_marker"):
 		if recording != null:
 			marker_count += 1

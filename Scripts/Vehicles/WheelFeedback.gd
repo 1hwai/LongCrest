@@ -43,9 +43,14 @@ func update(car: DynamicsBody, dt: float) -> void:
 				var axis := ball.direction_to(car.to_global(corner.tower))
 				torque += (wheel.contact - ball).cross(force_at_patch).dot(axis)
 			torque += (-forward * 0.035).cross(right * wheel.fy).dot(car.global_basis.y)
-	var gain := float(ProjectSettings.get_setting("driving/ffb/gain", 0.5))
-	var sign_output := 1.0 if ProjectSettings.get_setting("driving/ffb/invert", false) else -1.0
-	var force := clampf(sign_output * gain * torque / 90.0, -0.65, 0.65)
+	var settings: Dictionary = car.get_node("/root/DriveInput").settings
+	var gain := float(settings.ffb_gain)
+	var device_sign := -1.0 if settings.ffb_invert else 1.0
+	var force := clampf(-gain * torque / 90.0, -0.65, 0.65)
+	# Past the rack lock the handwheel meets a stop that reaches full force
+	# over `soft_lock_degrees`; positive excess is left, so push right.
+	var soft_lock := deg_to_rad(float(ProjectSettings.get_setting("driving/ffb/soft_lock_degrees", 10.0)))
+	force = device_sign * clampf(force + car.controls.handwheel_excess / soft_lock, -1.0, 1.0)
 	var amplitude := 0.02 if car.engine.running else 0.0
 	var period := 1000.0 * TAU / maxf(car.engine.omega * 2.5, 1.0)
 	if not DisplayServer.window_is_focused():

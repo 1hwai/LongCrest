@@ -52,7 +52,10 @@ enum TireContact { FACETED, CYLINDER, COMPLIANT }
 @export var lateral_stiffness := 90000.0
 @export var rolling_resistance := 0.015
 @export var steering_limit := 0.52
+## Keyboard and gamepad command rate (rad/s). Racing wheels bypass it.
 @export var steering_rate := 2.0
+## Handwheel angle over centre-line road wheel angle.
+@export var steering_ratio := 15.0
 ## Curve points are (rad/s, N⋅m).
 @export var torque_curve := PackedVector2Array()
 @export var engine_inertia := 0.35
