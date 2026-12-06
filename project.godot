@@ -27,7 +27,7 @@ window/stretch/aspect="expand"
 
 [driving]
 
-ffb/gain=0.5
+ffb/gain=0.1
 ffb/invert=false
 ffb/soft_lock_degrees=10.0
 input/default_controls="res://Assets/Input/DefaultControls.cfg"
